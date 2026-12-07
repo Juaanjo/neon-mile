@@ -1,6 +1,6 @@
 # Neon Mile
 
-[Mapa interactivo de GTA VI](https://juaanjo.github.io/leonida-atlas/) desplegado en GitHub Pages.
+[Mapa interactivo de GTA VI](https://juaanjo.github.io/neon-mile/) desplegado en GitHub Pages.
 
 ## Comprobar un cambio antes de publicarlo
 
@@ -53,3 +53,7 @@ El buzón usa un formulario de Tally independiente del de fotos. Solo se pide el
 ## Copias de seguridad
 
 Conservar las dos versiones anteriores más recientes. Una copia marcada como **fija** se mantiene aunque quede fuera de esas dos, hasta que el propietario pida expresamente eliminarla. La **v0.13.25** (commit `b49c14dd`, anterior a Tablero Vice) está fijada y no se debe rotar.
+
+## Zonas recomendadas por capítulo
+
+Sugerencias editoriales de exploración, no límites del juego. Comprobadas con las ubicaciones de las guías de juego de PowerPyx: [1](https://www.powerpyx.com/gta-6-home-sweet-home-walkthrough/), [2](https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough/), [3](https://www.powerpyx.com/gta-6-welcome-to-vice-city-walkthrough/), [4](https://www.powerpyx.com/gta-6-close-surveillance-spy-on-the-bodybuilders-walkthrough/) y [5](https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough/). Esas guías sí contienen detalles de la historia.

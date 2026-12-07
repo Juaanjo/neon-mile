@@ -41,6 +41,9 @@ h1,h2,h3,p {margin:0}
 .masthead {background:linear-gradient(112deg,var(--dusk) 12%,#551e49 64%,#8d2854);color:var(--cream);border-top:5px solid transparent;border-image:linear-gradient(90deg,var(--sunset-coral),var(--sunset-pink)) 1}
 .masthead .wrap {display:flex;align-items:end;justify-content:space-between;gap:24px;padding-top:25px}
 .brand {padding-bottom:17px}
+#brandMapHome {display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;text-decoration:none}
+#brandMapHome:hover h1 {text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+#brandMapHome:focus-visible {outline-offset:3px;border-radius:2px}
 .brand p,.kicker,.map-caption,.count,.category-label,.place-id,.rank {font:600 11px/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase}
 .brand p {color:#ffd0ad;margin-bottom:5px}
 h1 {font:normal clamp(46px,5.6vw,86px)/.93 var(--serif);letter-spacing:-.045em;word-spacing:.065em}
@@ -309,6 +312,14 @@ footer.wrap {display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;c
 .guide-directory-list a {display:flex;flex-direction:column;justify-content:center;min-height:46px;padding:4px 8px;border:1px solid var(--rule);border-radius:4px;text-decoration:none}
 .guide-directory-list a:hover,.guide-directory-list [aria-current=page] {background:var(--hover);border-color:var(--accent)}
 .guide-directory-list span {font-weight:650}
+.chapter-zones summary {color:var(--ink)}
+.chapter-help {margin:2px 0 11px;font-size:13px}
+#chapterSelect {min-height:44px;width:min(100%,240px);padding:7px 10px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:4px}
+.chapter-context {margin:10px 0 6px;font-size:13px}
+.chapter-zone-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:7px 10px;list-style:none;padding:0;margin:0}
+.chapter-zone-list li {border-left:2px solid var(--accent);padding:6px 9px;background:var(--hover);min-width:0}
+.chapter-zone-list strong {display:block}
+.chapter-zone-list a {display:inline-flex;align-items:center;min-height:44px;padding-right:10px;font-size:13px;text-underline-offset:.18em}
 .guide-intro:has(#guideHero[hidden]),.guide-content:has(#guideRouteSection[hidden]) {grid-template-columns:minmax(0,1fr)}
 .guide-map-parts {display:flex;gap:4px 14px;flex-wrap:wrap}
 .guide-objective-body .guide-parts-note {padding-top:10px;font-size:13px}
@@ -835,10 +846,10 @@ body {--bottom-dock:calc(49px + env(safe-area-inset-bottom,0px))}
 <a class="skip-link" href="#main">Saltar al contenido</a>
 <header class="masthead">
  <div class="wrap">
-  <div class="brand">
+  <a id="brandMapHome" class="brand" href="#mapa" aria-label="Neon Mile: ir al mapa">
    <p>Mapa interactivo de GTA VI</p>
    <h1><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 18h10l10-12M3 22h12l10-12M2 14h9l5-6"/></svg>Neon <em>Mile</em></h1>
-  </div>
+  </a>
   <button type="button" id="mapRoundShortcut">Mi vuelta</button>
   <nav class="tabs" aria-label="Vistas">
    <button id="mapTab" class="active" aria-controls="mapView" aria-pressed="true" type="button">Mapa</button>
@@ -944,6 +955,18 @@ body {--bottom-dock:calc(49px + env(safe-area-inset-bottom,0px))}
  </section>
  <section id="guideView" class="hidden" aria-labelledby="guideTitle">
   <nav class="guide-picker" aria-label="Guías destacadas" id="guidePicker"></nav>
+  <details id="chapterZones" class="guide-directory chapter-zones">
+   <summary>Zonas recomendadas por capítulo</summary>
+   <div class="guide-directory-body">
+    <p class="muted chapter-help">Elige dónde vas en la historia. Son sugerencias de exploración, no zonas bloqueadas ni una lista de misiones.</p>
+    <label for="chapterSelect">Capítulo</label>
+    <select id="chapterSelect">
+     <option value="1">Capítulo 1</option><option value="2">Capítulo 2</option><option value="3">Capítulo 3</option><option value="4">Capítulo 4</option><option value="5">Capítulo 5</option>
+    </select>
+    <p id="chapterStatus" role="status" class="chapter-context"></p>
+    <ul class="chapter-zone-list" id="chapterZoneList"></ul>
+   </div>
+  </details>
   <details id="guideDirectory" class="guide-directory">
    <summary id="guideDirectoryTitle">Todas las zonas</summary>
    <div class="guide-directory-body">
@@ -1129,7 +1152,7 @@ body {--bottom-dock:calc(49px + env(safe-area-inset-bottom,0px))}
   <button class="btn secondary" value="cancel" autofocus>Cerrar</button>
  </form>
 </dialog>
-<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a></span><span id="atlasVersion">Neon Mile v0.13.35</span></footer>
+<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a></span><span id="atlasVersion">Neon Mile v0.13.36</span></footer>
 <script src="assets/progress-sync-config.js?v=neon-beta1"></script>
 <script src="assets/landmarks.js?v=0105"></script><script src="assets/day-index.js?v=092"></script><script src="assets/poi-photo-index.js"></script><script src="assets/community-objectives.js?v=0121"></script><script src="assets/game-locations.js?v=0130"></script><script>
 (() => {
@@ -1489,6 +1512,13 @@ function show(tab) {
  $('clearZone').href = viewRoute(tab, '');
 }
 
+let mapHomeRequested = false;
+$('brandMapHome').onclick = event => {
+ if (!plainLinkClick(event)) return;
+ event.preventDefault();
+ mapHomeRequested = true;
+ openRoute('#mapa');
+};
 $('mapTab').onclick = () => openRoute(viewRoute('map'));
 $('mapRoundShortcut').onclick = () => openRoute(roundListRoute);
 function setMobileFilters(expanded) {
@@ -1517,7 +1547,7 @@ function plainLinkClick(event) {
 }
 
 function guideLinkScope(link) {
- const scope = link.closest('[data-guide-category], #guideChecklist, #guidePlaces, #guidePicker, #guideDirectory, .guide-actions');
+ const scope = link.closest('[data-guide-category], #guideChecklist, #guidePlaces, #guidePicker, #guideDirectory, #chapterZones, .guide-actions');
  return scope?.dataset.guideCategory || scope?.id || 'intro';
 }
 
@@ -1526,6 +1556,8 @@ function guidePosition(link) {
   expanded:[...$('guideView').querySelectorAll('details[data-guide-category][open]')].map(group => group.dataset.guideCategory),
   scroll:window.scrollY,
   directoryOpen:$('guideDirectory').open,
+  chapterOpen:$('chapterZones').open,
+  chapter:$('chapterSelect').value,
   query:$('guideSearch').value,
   directoryScroll:$('guideDirectoryList').scrollTop,
   anchor:link ? {
@@ -1575,6 +1607,9 @@ $('guideView').onclick = event => {
 
 function restoreGuide(position) {
  $('guideDirectory').open = Boolean(position?.directoryOpen);
+ $('chapterZones').open = Boolean(position?.chapterOpen);
+ if (position?.chapter) $('chapterSelect').value = position.chapter;
+ renderChapterZones();
  $('guideSearch').value = position?.query || '';
  renderGuide({expanded:position?.expanded || []});
  if (position?.directoryOpen) $('guideDirectoryList').scrollTop = position.directoryScroll || 0;
@@ -1597,6 +1632,8 @@ function restoreGuide(position) {
 $('pendingMode').onclick = () => openRoute(viewRoute('progress', activeZone, !pendingMode));
 
 function readRoute() {
+ const home = mapHomeRequested && location.hash === '#mapa';
+ mapHomeRequested = false;
  if ($('nearbyDialog').open) $('nearbyDialog').close();
  const route = new URLSearchParams(location.hash.slice(1));
  if (!route.has('transferir') && progressTransfer.open) progressTransfer.close('cancel');
@@ -1636,7 +1673,7 @@ function readRoute() {
   restoreGuide(previous?.guidePosition);
   return;
  }
- if (roundMap || roundList || wasRound || wasScoped !== activeZone || previousKind !== pendingKind || landmark || routeCategories.length) {
+ if (home || roundMap || roundList || wasRound || wasScoped !== activeZone || previousKind !== pendingKind || landmark || routeCategories.length) {
   term = '';
   search.value = '';
   results.replaceChildren();
@@ -1645,7 +1682,7 @@ function readRoute() {
   selected = focusedLandmark = undefined;
  }
  for (const category of requestedCategories) categories.add(category);
- if (!roundMap && !roundList && previous && Array.isArray(previous.categories)) {
+ if (!home && !roundMap && !roundList && previous && Array.isArray(previous.categories)) {
   search.value = previous.query;
   term = normalizeSearch(search.value.trim());
   results.replaceChildren();
@@ -1668,7 +1705,13 @@ function readRoute() {
  selected = focusedLandmark = undefined;
  if (tab === 'map') {
   if (!selected && !mapDrawer.hidden) setDrawer(null);
-  if (!lastViewport || wasScoped !== activeZone || activeZone || roundMap || wasRound || roundList || wasDetail) resetOverview();
+  if (home) {
+   $('hideDone').checked = hide = false;
+   setMobileFilters(false);
+   window.scrollTo(0,0);
+   $('mapbox').focus({preventScroll:true});
+  }
+  if (home || !lastViewport || wasScoped !== activeZone || activeZone || roundMap || wasRound || roundList || wasDetail) resetOverview();
   else {resizeMap(); apply(false);}
  }
  render();
@@ -2430,6 +2473,26 @@ $('guideChecklist').onchange = event => {
  const other = $('guidePlaces').querySelector('input[value="' + CSS.escape(checkbox.value) + '"]');
  if (other) {other.checked = checkbox.checked; updateGuideGroupCount($('guidePlaces'), byId.get(other.value));}
 };
+
+// Orientation by areas used in each chapter; never an availability or story checklist.
+const chapterAreas = {
+ 1: {tip:'Empieza por los cayos y sus alrededores.', zones:['key-lento']},
+ 2: {tip:'Una primera vuelta por la costa oeste de Leonida.', zones:['port-gellhorn']},
+ 3: {tip:'Explora el lado urbano de Vice City.', zones:['crosstown','bayside']},
+ 4: {tip:'Sigue por la costa de Vice Beach.', zones:['ocean-beach','washington-beach']},
+ 5: {tip:'Dos zonas para explorar en el tramo final, sin detalles de la historia.', zones:['tequesta-retreat','downtown']}
+};
+function renderChapterZones() {
+ const current = chapterAreas[$('chapterSelect').value] || chapterAreas[1];
+ $('chapterStatus').textContent = current.tip;
+ $('chapterZoneList').innerHTML = current.zones.filter(id => zones.has(id) && guides.has(id)).map(id => {
+  const name = safe(zones.get(id).name);
+  const map = '#mapa&zona=' + encodeURIComponent(id);
+  return '<li><strong>' + name + '</strong><a href="' + map + '" aria-label="Ver ' + name +
+   ' en el mapa">Ver en el mapa</a><a href="' + guideHash(id) + '" aria-label="Abrir guía de ' + name + '">Abrir guía</a></li>';
+ }).join('');
+}
+$('chapterSelect').onchange = renderChapterZones;
 
 function renderGuideDirectory() {
  const query = normalizeSearch($('guideSearch').value.trim());
