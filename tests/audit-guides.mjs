@@ -48,7 +48,7 @@ function catalog() {
   if (Number.isFinite(wx) && Number.isFinite(wy)) add(id,category,(16384+wx)/32,(16384-wy)/32,area,false);
  }
  for(const {id,category,x,y,area} of [...window.LEONIDA_COMMUNITY_OBJECTIVES,...window.LEONIDA_GAME_LOCATIONS])
-  add(id,category,x,y,area||'',true);
+  add(id,category,x,y,area||'',category!=='bus-stop');
  return membership;
 }
 
