@@ -841,6 +841,7 @@ body {--bottom-dock:calc(49px + env(safe-area-inset-bottom,0px))}
  .map-page .map-column:fullscreen .mapbox,.map-page .map-column.map-expanded .mapbox {height:100dvh}
 }
 </style>
+<link rel="stylesheet" href="assets/vice-beach-route.css">
 </head>
 <body class="map-page">
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -995,6 +996,36 @@ body {--bottom-dock:calc(49px + env(safe-area-inset-bottom,0px))}
    <section id="guideRouteSection" aria-labelledby="guideRouteTitle">
     <h3 id="guideRouteTitle">Ruta de Jason y Brian</h3>
     <p class="muted" id="guideRouteIntro"></p>
+<div id="vice-route" class="vb-route" hidden>
+  <div class="vb-map" role="group" aria-label="Minimapa de las seis paradas de Vice Beach">
+    <img class="vb-map-image" src="assets/vice-beach-map.jpg" width="980" height="840" alt="">
+    <canvas class="vb-route-line" aria-hidden="true"></canvas>
+    <div class="vb-map-label vb-north" aria-label="Norte"><i aria-hidden="true"></i>N</div>
+    <span class="vb-map-label vb-shore" aria-hidden="true">Shore Drive</span>
+    <span class="vb-map-label vb-ocean" aria-hidden="true">Atlántico</span>
+    <div class="vb-markers"></div>
+  </div>
+  <div class="vb-card">
+    <div class="vb-picture">
+      <img class="vb-photo" width="960" height="540" alt="" hidden>
+      <span class="vb-photo-empty" hidden>Foto no disponible</span>
+      <span class="vb-count"></span>
+    </div>
+    <div class="vb-content">
+      <h3 class="vb-place"></h3>
+      <p class="vb-cue"></p>
+      <div class="vb-actions">
+        <a class="vb-open">Abrir en el mapa <span aria-hidden="true">↗</span></a>
+        <div class="vb-controls" role="group" aria-label="Cambiar de parada">
+          <button type="button" class="vb-prev" aria-label="Parada anterior"><span aria-hidden="true">←</span></button>
+          <button type="button" class="vb-next" aria-label="Parada siguiente"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="vb-announcement" role="status"></div>
+</div>
+
     <strong id="guideProgress" role="status"></strong>
     <ol id="guideChecklist" class="guide-checklist"></ol>
    </section>
@@ -1153,7 +1184,8 @@ body {--bottom-dock:calc(49px + env(safe-area-inset-bottom,0px))}
   <button class="btn secondary" value="cancel" autofocus>Cerrar</button>
  </form>
 </dialog>
-<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span id="atlasVersion">Neon Mile v0.13.41</span></footer>
+<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span id="atlasVersion">Neon Mile v0.13.42</span></footer>
+<script src="assets/vice-beach-route.js"></script>
 <script src="assets/progress-sync-config.js?v=neon-beta1"></script>
 <script src="assets/landmarks.js?v=0137"></script><script src="assets/day-index.js?v=092"></script><script src="assets/poi-photo-index.js"></script><script src="assets/community-objectives.js?v=0121"></script><script src="assets/game-locations.js?v=0139"></script><script>
 (() => {
@@ -1557,7 +1589,7 @@ function plainLinkClick(event) {
 }
 
 function guideLinkScope(link) {
- const scope = link.closest('[data-guide-category], #guideChecklist, #guidePlaces, #guidePicker, #guideDirectory, #chapterZones, .guide-actions');
+ const scope = link.closest('[data-guide-category], #vice-route, #guideChecklist, #guidePlaces, #guidePicker, #guideDirectory, #chapterZones, .guide-actions');
  return scope?.dataset.guideCategory || scope?.id || 'intro';
 }
 
@@ -2427,6 +2459,20 @@ function updateGuideProgress(guide) {
  $('guideProgress').textContent = visits + ' de ' + guide.stops.length + ' paradas visitadas';
 }
 
+function renderViceBeachRoute(guide) {
+ const route = $('vice-route');
+ route.hidden = activeGuide !== 'vice-beach';
+ if (route.hidden || route.dataset.initialized) return;
+ const focal = ["50% 52%","50% 48%","50% 48%","50% 42%","50% 49%","50% 50%"];
+ const stops = guide.stops.map((id, i) => {
+  const place = byId.get(id);
+  return {name:place.name,...projectLandmark(place),...visualCues.get(id),
+   src:photoIndex[id] ? photoPath(place) : '',href:placeRoute(place,activeGuide),focal:focal[i]};
+ });
+ createViceBeachRoute(route,stops);
+ route.dataset.initialized = 'true';
+}
+
 function renderGuide({expanded = []} = {}) {
  const guide = guides.get(activeGuide);
  const shortcuts = [...new Set([...featuredGuides.keys(),activeGuide])];
@@ -2439,6 +2485,7 @@ function renderGuide({expanded = []} = {}) {
  $('guideIntro').textContent = guide.intro;
  $('guideRouteTitle').textContent = guide.routeTitle;
  $('guideRouteIntro').textContent = guide.routeIntro;
+ renderViceBeachRoute(guide);
  const placeCount = guide.places.length - guide.objectiveCount;
  $('guideTotal').textContent = guide.places.length + ' puntos en total';
  $('guidePlaceTotal').textContent = placeCount + (placeCount === 1 ? ' lugar del mapa' : ' lugares del mapa');
