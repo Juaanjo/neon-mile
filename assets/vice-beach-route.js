@@ -1,7 +1,133 @@
-function createViceBeachRoute(route, stops, options = {}) {
+function createGuideRaster(canvas, sources, signal) {
+  const context = canvas.getContext('2d');
+  if (!context) return () => {};
+  const images = new Map();
+  let activeTiles = [];
+  let frame = 0;
+
+  function paint() {
+    frame = 0;
+    context.clearRect(0,0,canvas.width,canvas.height);
+    for (const tile of activeTiles) {
+      const image = images.get(tile.src);
+      if (image?.complete && image.naturalWidth) {
+        context.drawImage(image,tile.left,tile.top,tile.width,tile.height);
+      }
+    }
+  }
+
+  function schedulePaint() {
+    if (!frame && !signal.aborted) frame = requestAnimationFrame(paint);
+  }
+
+  function findTiles(bounds, maxLevel) {
+    for (let level = maxLevel; level >= 0; level--) {
+      const size = 256 / 2**level;
+      const limit = 2**(level+2) - 1;
+      const x0 = Math.max(0,Math.floor(bounds.left/size));
+      const y0 = Math.max(0,Math.floor(bounds.top/size));
+      const x1 = Math.min(limit,Math.ceil((bounds.left+bounds.width)/size)-1);
+      const y1 = Math.min(limit,Math.ceil((bounds.top+bounds.height)/size)-1);
+      for (const {index,prefix} of sources) {
+        if (!index[level]) continue;
+        const tiles = [];
+        for (let y=y0; y<=y1; y++) {
+          for (let x=x0; x<=x1; x++) {
+            if (index[level].has(x+','+y)) tiles.push({
+              src:'assets/'+prefix+'/'+level+'/'+y+'_'+x+'.jpg',x:x*size,y:y*size,size
+            });
+          }
+        }
+        if (tiles.length) return tiles;
+      }
+    }
+    return [];
+  }
+
+  signal.addEventListener('abort', () => cancelAnimationFrame(frame), {once:true});
+  return (bounds,width,height) => {
+    canvas.width = width;
+    canvas.height = height;
+    const px = width/bounds.width, py = height/bounds.height;
+    const level = Math.max(0,Math.min(6,Math.ceil(Math.log2(px))));
+    const tiles = [
+      ...findTiles(bounds,Math.max(0,level-2)),
+      ...findTiles(bounds,level)
+    ];
+    activeTiles = [...new Map(tiles.map(tile => [tile.src,tile])).values()].map(tile => {
+      if (!images.has(tile.src)) {
+        const image = new Image();
+        image.decoding = 'async';
+        image.addEventListener('load',schedulePaint,{once:true,signal});
+        image.src = tile.src;
+        images.set(tile.src,image);
+      }
+      const left = Math.round((tile.x-bounds.left)*px);
+      const top = Math.round((tile.y-bounds.top)*py);
+      return {src:tile.src,left,top,
+        width:Math.round((tile.x+tile.size-bounds.left)*px)-left,
+        height:Math.round((tile.y+tile.size-bounds.top)*py)-top};
+    });
+    schedulePaint();
+  };
+}
+
+function fitGuideMap(points,width,height) {
+  const xs = points.map(point => point.u);
+  const ys = points.map(point => point.v);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const unit = Math.min((width-86)/Math.max(x1-x0,1),(height-86)/Math.max(y1-y0,1),20);
+  const mapWidth = width/unit, mapHeight = height/unit;
+  return {left:(x0+x1-mapWidth)/2,top:(y0+y1-mapHeight)/2,width:mapWidth,height:mapHeight};
+}
+
+function placeGuideButtons(points,width,height) {
+  const gap = 48;
+  const placed = [];
+  const space = [{x:width-23,y:24}]; // North arrow.
+  const inside = (x,y) => x >= 23 && y >= 23 && x <= width-23 && y <= height-23;
+  const overlaps = (x,y) => [...placed,...space].some(p =>
+    Math.abs(x-p.x)<gap && Math.abs(y-p.y)<gap);
+
+  for (const point of points) {
+    let choice;
+    for (const radius of [0,32,49,67,86,109,136]) {
+      for (let i=0; i<(radius ? 16 : 1); i++) {
+        const theta = i*Math.PI/8;
+        const x = point.x+radius*Math.cos(theta), y = point.y+radius*Math.sin(theta);
+        if (!inside(x,y) || overlaps(x,y)) continue;
+        const coversPoint = points.some(p => p !== point && Math.hypot(x-p.x,y-p.y)<19);
+        if (!coversPoint) {choice = {x,y}; break;}
+      }
+      if (choice) break;
+    }
+    if (!choice) {
+      const cells = [];
+      for (let y=24; y<=height-23; y+=gap) {
+        for (let x=24; x<=width-23; x+=gap) {
+          if (!overlaps(x,y)) cells.push({x,y});
+        }
+      }
+      const distance = p => Math.hypot(point.x-p.x,point.y-p.y);
+      choice = cells.sort((a,b) => distance(a)-distance(b))[0] || {x:point.x,y:point.y};
+    }
+    placed.push(choice);
+    point.dx = choice.x-point.x;
+    point.dy = choice.y-point.y;
+  }
+}
+
+function createGuideMinimap(route, stops, options) {
+  const controller = new AbortController();
+  const {signal} = controller;
   const markers = route.querySelector('.vb-markers');
+  markers.replaceChildren();
   const map = route.querySelector('.vb-map');
   const canvas = route.querySelector('.vb-route-line');
+  const raster = route.querySelector('.vb-map-tiles');
+  raster.hidden = options.fixedMap;
+  const paintRaster = options.fixedMap ? null : createGuideRaster(raster,options.sources,signal);
   const photo = route.querySelector('.vb-photo');
   const emptyPhoto = route.querySelector('.vb-photo-empty');
   const title = route.querySelector('.vb-place');
@@ -15,7 +141,7 @@ function createViceBeachRoute(route, stops, options = {}) {
   const still = new URLSearchParams(location.search).has('still');
   const context = canvas.getContext('2d');
   const offsets = [[5,10],[-33,12],[32,5],[-31,-11],[26,-4],[1,-10]];
-  const bounds = {left:559,top:475,width:35,height:30};
+  const viceBeach = {left:559,top:475,width:35,height:30};
   let index = -1;
   let drawnIndex = 0;
   let routeFrame = 0;
@@ -24,6 +150,7 @@ function createViceBeachRoute(route, stops, options = {}) {
   let frameHeight = 0;
   let renderToken = 0;
   const photos = new Map();
+  previous.parentElement.hidden = stops.length < 2;
 
   function motionEnabled() {
     return !still && !reduce.matches;
@@ -40,30 +167,24 @@ function createViceBeachRoute(route, stops, options = {}) {
   }
 
   const points = stops.map((stop, i) => {
-    const x = (stop.u - bounds.left) / bounds.width;
-    const y = (stop.v - bounds.top) / bounds.height;
-    const [dx,dy] = offsets[i];
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'vb-pin';
     button.title = stop.name;
-    button.setAttribute('aria-label', 'Parada ' + (i + 1) + ': ' + stop.name);
-    button.style.setProperty('--pin-x', (x * 100) + '%');
-    button.style.setProperty('--pin-y', (y * 100) + '%');
-    button.style.setProperty('--pin-shift-x', dx + 'px');
-    button.style.setProperty('--pin-shift-y', dy + 'px');
+    const label = options.catalog ? 'Punto ' : 'Parada ';
+    button.setAttribute('aria-label',label + (i + 1) + ': ' + stop.name);
     const digit = document.createElement('span');
     digit.textContent = i + 1;
     button.append(digit);
     button.onclick = () => select(i);
     markers.append(button);
-    return {x,y,dx,dy,button};
+    return {u:stop.u,v:stop.v,x:0,y:0,dx:0,dy:0,button};
   });
 
   function paint(progress) {
     if (!context || !frameWidth || !frameHeight) return;
     context.clearRect(0,0,frameWidth,frameHeight);
-    const path = points.map(point => ({x:point.x * frameWidth,y:point.y * frameHeight}));
+    const path = points;
     const trace = (limit,color,width) => {
       context.beginPath();
       context.moveTo(path[0].x,path[0].y);
@@ -78,9 +199,11 @@ function createViceBeachRoute(route, stops, options = {}) {
       context.lineJoin = 'round';
       context.stroke();
     };
-    trace(path.length-1,'#14121f',6);
-    trace(path.length-1,'#e1a1c8',2);
-    if (progress > .001) trace(progress,'#e8f977',2.8);
+    if (options.itinerary) {
+      trace(path.length-1,'#14121f',6);
+      trace(path.length-1,'#e1a1c8',2);
+      if (progress > .001) trace(progress,'#e8f977',2.8);
+    }
     points.forEach((point,i) => {
       const {x,y} = path[i];
       context.beginPath();
@@ -98,7 +221,7 @@ function createViceBeachRoute(route, stops, options = {}) {
 
   function animateLine(to) {
     cancelAnimationFrame(routeFrame);
-    if (!motionEnabled()) {
+    if (!options.itinerary || !motionEnabled()) {
       drawnIndex = to;
       paint(drawnIndex);
       return;
@@ -119,7 +242,7 @@ function createViceBeachRoute(route, stops, options = {}) {
     photo.hidden = true;
     emptyPhoto.hidden = true;
     const decoded = await loadPhoto(stop.src);
-    if (token !== renderToken) return;
+    if (token !== renderToken || signal.aborted) return;
     if (!decoded) {
       emptyPhoto.hidden = false;
       return;
@@ -150,7 +273,9 @@ function createViceBeachRoute(route, stops, options = {}) {
       button.setAttribute('aria-pressed',String(i===index));
       button.tabIndex = i === index ? 0 : -1;
     });
-    count.textContent = 'Parada ' + (index+1) + ' de ' + stops.length;
+    const label = options.catalog ? 'Punto ' : 'Parada ';
+    count.textContent = label + (index+1) + ' de ' + stops.length;
+    options.onSelect?.(index);
     title.textContent = stop.name;
     cue.textContent = stop.cue;
     open.href = stop.href;
@@ -173,17 +298,33 @@ function createViceBeachRoute(route, stops, options = {}) {
     else if (key === 'End') target = stops.length-1;
     else target += ['ArrowRight','ArrowUp'].includes(key) ? 1 : -1;
     select(target,true);
-  });
+  },{signal});
   previous.onclick = () => select(index-1);
   next.onclick = () => select(index+1);
   const observer = new ResizeObserver(() => {
     const {width,height} = map.getBoundingClientRect();
+    if (!width || !height || width === frameWidth && height === frameHeight) return;
     const dpr = Math.min(2,window.devicePixelRatio || 1);
     frameWidth = width;
     frameHeight = height;
     canvas.width = Math.round(width*dpr);
     canvas.height = Math.round(height*dpr);
     context?.setTransform(dpr,0,0,dpr,0,0);
+
+    const bounds = options.fixedMap ? viceBeach : fitGuideMap(points,width,height);
+    points.forEach((point,i) => {
+      point.x = (point.u-bounds.left)/bounds.width*width;
+      point.y = (point.v-bounds.top)/bounds.height*height;
+      if (options.fixedMap) [point.dx,point.dy] = offsets[i];
+    });
+    if (!options.fixedMap) placeGuideButtons(points,width,height);
+    for (const point of points) {
+      point.button.style.setProperty('--pin-x',point.x+'px');
+      point.button.style.setProperty('--pin-y',point.y+'px');
+      point.button.style.setProperty('--pin-shift-x',point.dx+'px');
+      point.button.style.setProperty('--pin-shift-y',point.dy+'px');
+    }
+    paintRaster?.(bounds,canvas.width,canvas.height);
     paint(drawnIndex);
   });
   observer.observe(map);
@@ -193,7 +334,15 @@ function createViceBeachRoute(route, stops, options = {}) {
     photoAnimation?.cancel();
     drawnIndex = index;
     paint(drawnIndex);
-  });
+  },{signal});
   route.hidden = false;
   select(options.initial ?? 0);
+
+  return () => {
+    controller.abort();
+    observer.disconnect();
+    cancelAnimationFrame(routeFrame);
+    photoAnimation?.cancel();
+    announcement.textContent = '';
+  };
 }
