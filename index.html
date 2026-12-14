@@ -78,9 +78,9 @@ select {padding:6px 9px;max-width:100%}
 .map-caption span:last-child {white-space:nowrap}
 .mapbox {position:relative;overflow:hidden;overflow:clip;background:var(--water);touch-action:none;user-select:none;cursor:grab}
 .mapbox:active {cursor:grabbing}
-.map-raster {position:absolute;inset:0;overflow:hidden;background:#2f90b0;pointer-events:none}
+.map-raster {position:absolute;z-index:0;inset:0;overflow:hidden;background:#2f90b0;pointer-events:none}
 .map-raster[data-layer=yanis],.map-raster[data-layer=night] {background:#2c66a5}
-.map-raster[data-layer=night]::after {content:"";position:absolute;inset:0;background:rgba(8,13,31,.42)}
+.map-raster[data-layer=night]::after {content:"";position:absolute;z-index:2;inset:0;background:rgba(8,13,31,.42)}
 .map-raster img {position:absolute;display:block;max-width:none;user-select:none}
 #map {position:relative;z-index:1;display:block;width:100%;height:100%}
 #map > :not(#pins) {display:none}
@@ -909,6 +909,7 @@ body {--bottom-dock:calc(49px + env(safe-area-inset-bottom,0px))}
      </section>
      <section id="placeIndex" class="place-index" hidden aria-labelledby="indexTitle">
       <h2 id="indexTitle" class="kicker">Lugares destacados</h2>
+      <p id="indexUnmapped" class="index-empty" hidden></p>
       <div id="safeDirectory" class="safe-directory" hidden>
        <a href="https://www.gtabase.com/gta-6/map/?feature=safe" target="_blank" rel="noopener">Consultar cajas en GTABase ↗</a>
        <a id="suggestSafe" target="_blank" rel="noopener">Sugerir una caja ↗</a>
@@ -1152,7 +1153,7 @@ body {--bottom-dock:calc(49px + env(safe-area-inset-bottom,0px))}
   <button class="btn secondary" value="cancel" autofocus>Cerrar</button>
  </form>
 </dialog>
-<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span id="atlasVersion">Neon Mile v0.13.39</span></footer>
+<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span id="atlasVersion">Neon Mile v0.13.41</span></footer>
 <script src="assets/progress-sync-config.js?v=neon-beta1"></script>
 <script src="assets/landmarks.js?v=0137"></script><script src="assets/day-index.js?v=092"></script><script src="assets/poi-photo-index.js"></script><script src="assets/community-objectives.js?v=0121"></script><script src="assets/game-locations.js?v=0139"></script><script>
 (() => {
@@ -1813,11 +1814,14 @@ function renderPlaceIndex(shown) {
   ? (categories.size === 1 ? labels[categories.values().next().value] : 'Categorías seleccionadas') + ' · ' + formatNumber.format(places.length)
   : term ? 'Resultados · ' + formatNumber.format(places.length)
    : activeZone ? zones.get(activeZone).name + ' · ' + formatNumber.format(places.length) : 'En esta vista · ' + formatNumber.format(places.length);
+ const unmapped = places.filter(place => !projectLandmark(place)).length;
+ $('indexUnmapped').hidden = !unmapped;
+ $('indexUnmapped').textContent = formatNumber.format(unmapped) + ' sin ubicación en el mapa';
  const entries = places.slice(0, byViewport ? 60 : placeListLimit);
  quickPlaces.innerHTML = entries.length ? entries.map(place => {
   const area = areaOf(place);
   const status = done.has(place.id) ? 'Visitado' : 'Pendiente';
-  const mapNote = favorites && !projectLandmark(place) ? '<small>Sin posición en el mapa</small>' : '';
+  const mapNote = !projectLandmark(place) ? '<small>Sin posición en el mapa</small>' : '';
   return '<button type="button" class="index-link' + (favorites ? ' round-row' : '') + '" data-id="' + safe(place.id) +
    '" aria-current="' + (selected === place.id) + '">' + categoryIcon(place.cat) + '<span>' + safe(place.name) +
    (place.unnamed ? '<small>Sin nombre · ' + safe(place.id) + '</small>'
@@ -2651,7 +2655,9 @@ function render() {
  const pct = rawPct > 0 && rawPct < 1 ? '<1' : rawPct > 99 && rawPct < 100 ? '>99' : String(Math.round(rawPct));
  $('statPct').textContent = pct + ' %';
  $('statCount').textContent = formatNumber.format(visited) + (visited === 1 ? ' visitado de ' : ' visitados de ') + formatNumber.format(scoped.length);
- $('visibleCount').textContent = formatNumber.format(shown.length) + ' lugares';
+ const mapped = shown.filter(projectLandmark).length;
+ const mapCount = formatNumber.format(mapped) + (mapped === 1 ? ' punto en el mapa' : ' puntos en el mapa');
+ if ($('visibleCount').textContent !== mapCount) $('visibleCount').textContent = mapCount;
  $('shareProgress').disabled = done.size === 0;
  renderDetail();
  renderPlaceIndex(shown);
@@ -3061,6 +3067,16 @@ layerSelect.addEventListener('change', () => {
  updateLayerStyle();
 });
 
+function positionTile(tile, tileSize, round) {
+ const {image, x, y} = tile;
+ const left = round(tx + x * tileSize);
+ const top = round(ty + y * tileSize);
+ image.style.left = left + 'px';
+ image.style.top = top + 'px';
+ image.style.width = (round(tx + (x + 1) * tileSize) - left) + 'px';
+ image.style.height = (round(ty + (y + 1) * tileSize) - top) + 'px';
+}
+
 function paintTiles() {
  const {w, h, unit} = bounds();
  if (!w || !h) return;
@@ -3076,35 +3092,55 @@ function paintTiles() {
  const dpr = Math.min(window.devicePixelRatio || 1, 2);
  const round = value => Math.round(value * dpr) / dpr;
  const retained = new Set();
+ const pending = [];
 
  for (let y = minY; y <= maxY; y++) {
   for (let x = minX; x <= maxX; x++) {
    if (!index.has(x + ',' + y)) continue;
    const key = prefix + '/' + zoom + '/' + y + '_' + x;
-   let image = visibleTiles.get(key);
-   if (!image) {
-    image = new Image();
+   let tile = visibleTiles.get(key);
+   if (!tile) {
+    const image = new Image();
     image.alt = '';
     image.draggable = false;
     image.decoding = 'async';
+    image.style.visibility = 'hidden';
+    tile = {image, x, y, zoom, prefix, ready:false};
+    visibleTiles.set(key, tile);
     image.src = 'assets/' + key + '.jpg';
-    visibleTiles.set(key, image);
     raster.append(image);
+    image.decode().then(() => {
+     if (visibleTiles.get(key) !== tile) return;
+     tile.ready = true;
+     updateTiles();
+    }, () => {
+     // Keep the decoded fallback under a failed tile until it leaves the view.
+    });
    }
    retained.add(key);
-   const left = round(tx + x * tileSize);
-   const top = round(ty + y * tileSize);
-   image.style.left = left + 'px';
-   image.style.top = top + 'px';
-   image.style.width = (round(tx + (x + 1) * tileSize) - left) + 'px';
-   image.style.height = (round(ty + (y + 1) * tileSize) - top) + 'px';
+   if (tile.ready) tile.image.style.visibility = '';
+   else pending.push(tile);
+   tile.image.style.zIndex = '1';
+   positionTile(tile, tileSize, round);
   }
  }
 
- for (const [key, image] of visibleTiles) {
+ // Draw decoded tiles from the previous zoom under the new ones where they overlap.
+ // Tile coordinates share the same origin at every zoom, including for zoom-out.
+ for (const [key, tile] of visibleTiles) {
   if (retained.has(key)) continue;
-  image.remove();
-  visibleTiles.delete(key);
+  const span = 2 ** (zoom - tile.zoom);
+  const needed = tile.ready && tile.prefix === prefix && pending.some(next =>
+   next.x + 1 > tile.x * span && next.x < (tile.x + 1) * span &&
+   next.y + 1 > tile.y * span && next.y < (tile.y + 1) * span);
+  if (needed) {
+   tile.image.style.visibility = '';
+   tile.image.style.zIndex = '0';
+   positionTile(tile, tileSize * span, round);
+  } else {
+   tile.image.remove();
+   visibleTiles.delete(key);
+  }
  }
 }
 let scale=1,tx=0,ty=0;updateLayerStyle();const pointers=new Map();let lastTap=0,dragged=false,prevPoint=null,prevDist=0;const minScale=1,maxScale=96;
