@@ -836,6 +836,27 @@ body {--bottom-dock:calc(49px + env(safe-area-inset-bottom,0px))}
  .map-page .mapbox {height:max(400px,calc(100dvh - var(--map-header) - var(--bottom-dock)))}
  .map-page .map-column:fullscreen .mapbox,.map-page .map-column.map-expanded .mapbox {height:100dvh}
 }
+.vehicle-filters {display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px 12px}
+.vehicle-filters select,.vehicle-filters input {display:block;width:100%;max-width:none;margin-top:3px}
+#vehicleStatus {margin:8px 0;font-size:13px}
+.vehicle-list {margin:0 0 8px;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.vehicle-list summary {display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap;font-size:14px}
+.vehicle-list summary::before {content:"";width:6px;height:6px;border:solid currentColor;border-width:1px 1px 0 0;rotate:45deg;flex:none}
+.vehicle-list details[open] > summary::before {rotate:135deg}
+.vehicle-list li {border-bottom:1px solid var(--rule)}
+.vehicle-list summary span:first-of-type {flex:1}
+.vehicle-list .vehicle-class {font-size:12px;color:var(--muted);font-weight:500}
+.vehicle-spec {padding:0 12px 10px 24px;font-size:13px}
+.vehicle-stats {display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 8px}
+.vehicle-stats div {display:grid;gap:0;min-width:80px}
+.vehicle-stats dt {color:var(--muted);font-size:12px}
+.vehicle-stats dd {margin:0;font-variant-numeric:tabular-nums;font-weight:700}
+.vehicle-spawns {display:flex;flex-wrap:wrap;gap:0 14px}
+.vehicle-spec a {display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em}
+@media(max-width:600px) {
+ .vehicle-filters {grid-template-columns:1fr 1fr}
+ .vehicle-filters > :first-child {grid-column:1/-1}
+}
 </style>
 <link rel="stylesheet" href="assets/vice-beach-route.css?v=01343">
 </head>
@@ -973,6 +994,21 @@ body {--bottom-dock:calc(49px + env(safe-area-inset-bottom,0px))}
     <p id="guideDirectoryStatus" class="guide-directory-status muted" role="status"></p>
     <ul class="guide-directory-list" id="guideDirectoryList"></ul>
     <p class="guide-directory-status"><a href="#progreso&zona=sin-zona">Ver ubicaciones sin zona indicada</a></p>
+   </div>
+  </details>
+  <details id="vehicleGuide" class="guide-directory vehicle-guide">
+   <summary>Encontrar coches</summary>
+   <div class="guide-directory-body">
+    <div class="vehicle-filters">
+     <label>Buscar coche<input id="vehicleSearch" type="search" placeholder="Modelo o fabricante" autocomplete="off"></label>
+     <label>Categoría<select id="vehicleClass"><option value="">Todas las categorías</option></select></label>
+     <label>Ubicación<select id="vehicleScope"><option value="all">Todo el catálogo</option><option value="mapped">Con ubicación en el mapa</option><option value="zone">En esta zona</option></select></label>
+    </div>
+    <p id="vehicleStatus" class="muted" role="status"></p>
+    <ul class="vehicle-list" id="vehicleResults"></ul>
+    <button id="vehicleMore" type="button" class="btn secondary" hidden>Mostrar más coches</button>
+    <button id="vehicleRetry" type="button" class="btn secondary" hidden>Reintentar</button>
+    <p class="guide-directory-status muted">Puntuaciones del juego sobre 10. <a href="https://gamemapa.com/en/gta-6/tools/vehicles-catalog/" target="_blank" rel="noopener">Consultar la fuente de las estadísticas</a></p>
    </div>
   </details>
   <div class="guide-intro">
@@ -1181,7 +1217,7 @@ body {--bottom-dock:calc(49px + env(safe-area-inset-bottom,0px))}
   <button class="btn secondary" value="cancel" autofocus>Cerrar</button>
  </form>
 </dialog>
-<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span id="atlasVersion">Neon Mile v0.13.46</span></footer>
+<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span id="atlasVersion">Neon Mile v0.13.47</span></footer>
 <script src="assets/vice-beach-route.js?v=01343"></script>
 <script src="assets/progress-sync-config.js?v=neon-beta1"></script>
 <script src="assets/landmarks.js?v=0137"></script><script src="assets/day-index.js?v=092"></script><script src="assets/poi-photo-index.js"></script><script src="assets/community-objectives.js?v=0121"></script><script src="assets/game-locations.js?v=0139"></script><script>
@@ -1566,7 +1602,7 @@ function setMobileFilters(expanded) {
  setExplorer(expanded ? 'categories' : undefined);
 }
 $('mobileFilters').onclick = () => setMobileFilters(!$('mapConsole').hasAttribute('data-expanded'));
-$('guideTab').onclick = () => openGuide(guides.has(activeZone) ? activeZone : activeGuide);
+$('guideTab').onclick = () => openGuide(firstChapterGuide(activeChapter));
 $('zoneGuide').onclick = event => {
  if (!plainLinkClick(event)) return;
  event.preventDefault();
@@ -1586,7 +1622,7 @@ function plainLinkClick(event) {
 }
 
 function guideLinkScope(link) {
- const scope = link.closest('[data-guide-category], #vice-route, #guideChecklist, #guidePlaces, #guideDirectory, #chapterZones, .guide-actions');
+ const scope = link.closest('[data-guide-category], #vice-route, #guideChecklist, #guidePlaces, #guideDirectory, #vehicleGuide, #chapterZones, .guide-actions');
  return scope?.dataset.guideCategory || scope?.id || 'intro';
 }
 
@@ -1646,7 +1682,7 @@ $('guideView').onclick = event => {
 function restoreGuide(position) {
  $('guideDirectory').open = Boolean(position?.directoryOpen);
  const guideChapter = guides.get(activeGuide).chapter || Object.keys(chapterAreas).find(chapter => chapterAreas[chapter].zones.includes(activeGuide));
- activeChapter = position?.chapter || guideChapter || activeChapter;
+ rememberChapter(position?.chapter || guideChapter || activeChapter);
  renderChapterZones();
  $('guideSearch').value = position?.query || '';
  renderGuide({expanded:position?.expanded || []});
@@ -2500,6 +2536,7 @@ function renderGuideMinimap(guide) {
 function renderGuide({expanded = []} = {}) {
  const guide = guides.get(activeGuide);
  renderGuideDirectory();
+ if (vehicleRenderedZone !== activeGuide) renderVehicleGuide();
  $('guideKicker').textContent = guide.kicker;
  $('guideKicker').hidden = !guide.official;
  $('guideTitle').textContent = guide.name;
@@ -2565,7 +2602,19 @@ const chapterAreas = {
  4: {tip:'Sigue por la costa de Vice Beach.', zones:['vice-beach','ocean-beach','washington-beach']},
  5: {tip:'Dos zonas para explorar en el tramo final, sin detalles de la historia.', zones:['tequesta-retreat','downtown']}
 };
+const chapterStorageKey = 'neon-mile-last-chapter';
 let activeChapter = '1';
+try {
+ const saved = localStorage.getItem(chapterStorageKey);
+ if (Object.hasOwn(chapterAreas,saved)) activeChapter = saved;
+} catch {}
+function rememberChapter(chapter) {
+ activeChapter = chapter;
+ try {localStorage.setItem(chapterStorageKey,chapter);} catch {}
+}
+function firstChapterGuide(chapter) {
+ return chapterAreas[chapter].zones.find(id => guides.has(id)) || defaultGuide;
+}
 const chapterButtons = $('chapterButtons');
 function renderChapterZones() {
  for (const button of chapterButtons.querySelectorAll('button')) {
@@ -2584,8 +2633,119 @@ function renderChapterZones() {
 chapterButtons.onclick = event => {
  const button = event.target.closest('button');
  if (!button) return;
- const firstGuide = chapterAreas[button.value].zones.find(id => guides.has(id));
- if (firstGuide) openRoute(guideHash(firstGuide));
+ const hash = guideHash(firstChapterGuide(button.value));
+ if (location.hash === hash) {
+  rememberChapter(button.value);
+  renderChapterZones();
+ } else {
+  openRoute(hash);
+ }
+};
+
+const vehicleGuide = $('vehicleGuide');
+const vehicleClasses = {
+ muscle:'Muscle', sedans:'Sedanes', pickups:'Pickups', coupes:'Cupés', suvs:'SUV',
+ super:'Superdeportivos', vans:'Furgonetas', sports:'Deportivos', utility:'Utilitarios',
+ 'off-road':'Todoterrenos', commercial:'Comerciales', emergency:'Emergencias',
+ industrial:'Industriales', service:'Servicios', military:'Militares'
+};
+const vehicleRatingLabels = ['Velocidad','Aceleración','Manejo en asfalto'];
+const vehicleNumber = new Intl.NumberFormat('es-ES',{maximumFractionDigits:1});
+let vehicleCatalog;
+let vehiclePending = false;
+let vehicleMatches = [];
+let vehicleRenderedZone;
+const vehiclePageSize = 12;
+const vehicleKey = name => normalizeSearch(name).replace(/[^a-z0-9]/g,'');
+
+async function loadVehicleGuide() {
+ if (!vehicleGuide.open || vehiclePending) return;
+ if (vehicleCatalog) {
+  renderVehicleGuide();
+  return;
+ }
+ vehiclePending = true;
+ $('vehicleRetry').hidden = true;
+ $('vehicleStatus').textContent = 'Cargando catálogo de coches…';
+ try {
+  const response = await fetch('assets/vehicle-guide-data.json?v=01347');
+  if (!response.ok) throw Error('Catálogo no disponible');
+  const records = await response.json();
+  const spawns = new Map();
+  for (const place of DATA) {
+   if (place.cat !== 'vehicle-spawn' || !projectLandmark(place)) continue;
+   const key = vehicleKey(place.name);
+   if (!spawns.has(key)) spawns.set(key,[]);
+   spawns.get(key).push(place);
+  }
+  vehicleCatalog = records.map(record => ({
+   ...record,
+   term:normalizeSearch([record.name,record.alias,record.maker,vehicleClasses[record.class]].filter(Boolean).join(' ')),
+   spawns:spawns.get(vehicleKey(record.alias || record.name)) || []
+  }));
+  const classes = new Set(vehicleCatalog.map(record => record.class));
+  for (const id of [...classes].sort((a,b) => zoneSort.compare(vehicleClasses[a],vehicleClasses[b]))) {
+   $('vehicleClass').add(new Option(vehicleClasses[id],id));
+  }
+  renderVehicleGuide();
+ } catch {
+  $('vehicleStatus').textContent = 'El catálogo de coches no se pudo cargar.';
+  $('vehicleRetry').hidden = false;
+ } finally {
+  vehiclePending = false;
+ }
+}
+
+function renderVehicleGuide() {
+ if (!vehicleGuide.open || !vehicleCatalog) return;
+ vehicleRenderedZone = activeGuide;
+ const query = normalizeSearch($('vehicleSearch').value.trim()).split(/\s+/).filter(Boolean);
+ const category = $('vehicleClass').value;
+ const scope = $('vehicleScope').value;
+ const zone = zones.get(activeGuide);
+ $('vehicleScope').options[2].textContent = 'En ' + zone.name;
+ vehicleMatches = [];
+ for (const record of vehicleCatalog) {
+  if (category && record.class !== category || !query.every(word => record.term.includes(word))) continue;
+  const spawns = scope === 'zone' ? record.spawns.filter(place => zone.ids.has(place.id)) : record.spawns;
+  if (scope === 'all' || spawns.length) vehicleMatches.push({record,spawns});
+ }
+ const status = vehicleMatches.length === 1 ? '1 coche' : vehicleNumber.format(vehicleMatches.length) + ' coches';
+ $('vehicleStatus').textContent = vehicleMatches.length ? status : 'No hay coches que coincidan con estos filtros.';
+ $('vehicleResults').replaceChildren();
+ appendVehicleCards(0);
+}
+
+function appendVehicleCards(start) {
+ const links = vehicleMatches.slice(start,start+vehiclePageSize).map(({record,spawns}) => {
+  const stats = record.ratings.slice(0,vehicleRatingLabels.length).map((value,index) => value === null ? '' :
+   '<div><dt>' + vehicleRatingLabels[index] + '</dt><dd>' + vehicleNumber.format(value) + ' / 10</dd></div>').join('');
+  const locations = spawns.map((place,i) => {
+   const area = place.area || 'Ver ubicación';
+   const label = spawns.some(other => other !== place && other.area === place.area) ? area + ' · punto ' + (i+1) : area;
+   const zone = zones.get(activeGuide).ids.has(place.id) ? activeGuide : '';
+   return '<a href="' + placeRoute(place,zone) + '">' + safe(label) + '</a>';
+  }).join('');
+  const specs = 'https://gamemapa.com/en/gta-6/tools/vehicles-catalog/' + encodeURIComponent(record.slug) + '/';
+  return '<li><details><summary><span>' + safe(record.name) + '</span><span class="vehicle-class">' +
+   safe(vehicleClasses[record.class]) + '</span></summary><div class="vehicle-spec">' +
+   '<dl class="vehicle-stats">' + stats + '<div><dt>Puntos en el mapa</dt><dd>' +
+   vehicleNumber.format(record.spawns.length) + '</dd></div></dl>' +
+   (stats ? '' : '<p class="muted">Sin puntuaciones de rendimiento en la fuente.</p>') +
+   (locations ? '<div class="vehicle-spawns" aria-label="Ubicaciones en el mapa">' + locations + '</div>' :
+    '<p class="muted">Sin ubicación registrada en Neon Mile.</p>') +
+   '<a href="' + specs + '" target="_blank" rel="noopener">Fuente de la ficha</a></div></details></li>';
+ }).join('');
+ $('vehicleResults').insertAdjacentHTML('beforeend',links);
+ $('vehicleMore').hidden = start+vehiclePageSize >= vehicleMatches.length;
+}
+vehicleGuide.ontoggle = loadVehicleGuide;
+$('vehicleRetry').onclick = loadVehicleGuide;
+$('vehicleSearch').oninput = $('vehicleClass').onchange = $('vehicleScope').onchange = renderVehicleGuide;
+$('vehicleMore').onclick = () => {
+ const start = $('vehicleResults').children.length;
+ appendVehicleCards(start);
+ $('vehicleResults').children[start]?.querySelector('summary').focus();
 };
 
 function renderGuideDirectory() {
