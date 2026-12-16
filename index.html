@@ -3216,7 +3216,7 @@ async function loadVehicleGuide() {
   if (embedded) {
    records = JSON.parse(embedded.textContent);
   } else {
-   const response = await fetch('assets/vehicle-guide-data.json?v=01348');
+   const response = await fetch('assets/vehicle-guide-data.json?v=01348a');
    if (!response.ok) throw Error('Catálogo no disponible');
    records = await response.json();
   }
