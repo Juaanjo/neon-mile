@@ -124,7 +124,7 @@ try {
  }
  const ready=zone=>{
   const hash=JSON.stringify('#guia='+zone);
-  return 'location.hash==='+hash+' && document.querySelector("#guidePicker [aria-current=page]")?.getAttribute("href")==='+hash;
+  return 'location.hash==='+hash+' && document.querySelector("#guideDirectoryList [aria-current=page]")?.getAttribute("href")==='+hash;
  };
  const navigate=(zone,width,batch)=>{
   const url = new URL(start);
