@@ -1222,6 +1222,28 @@ body:not(.map-page) #vehicleView .vehicle-filters {grid-template-columns:repeat(
  }
  .vehicle-dock-sort:focus-within {outline:2px solid var(--field-orange);outline-offset:-4px}
 }
+
+.vehicle-share {display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0}
+.vehicle-share button,.vehicle-round-save {
+ min-height:32px;border:0;background:transparent;color:var(--field-sea);padding:0;
+ font:550 12px/1.2 var(--field-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+.vehicle-share input {min-width:0;max-width:100%}
+.vehicle-share span {font-size:12px}
+.vehicle-compare-options {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.vehicle-compare-options label {display:flex;align-items:center;gap:8px;min-height:36px;font-size:13px}
+#vehicleCompareTable .vehicle-compare-best {
+ background:var(--field-active);color:var(--field-orange);font-weight:600;
+}
+.vehicle-locations {display:grid;gap:8px}
+.vehicle-location strong {font-size:13px}
+.vehicle-location p,.vehicle-map-points p {margin:4px 0;font-size:13px}
+.vehicle-map-points,.vehicle-spec-notes {margin:0;padding-inline-start:16px;font-size:13px}
+.vehicle-location-actions {display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;font-size:13px}
+.vehicle-location-actions a,.vehicle-habitat dd > span {color:var(--field-sea)}
+.vehicle-location-actions a {padding-block:8px}
+.vehicle-round-save[aria-pressed=true] {color:var(--field-text)}
+[data-vehicle-round-status]:empty {display:none}
 :root {
  --neon-night:#15151b;
  --neon-night-raised:#1e1f28;
@@ -1357,12 +1379,15 @@ body.map-page .map-console #zoneName {background:var(--neon-apricot)}
 .vehicle-overview,.vehicle-extra {display:grid;gap:8px;min-width:0}
 .vehicle-overview:empty,.vehicle-extra:empty {display:none}
 #vehicleView .night-tools .vehicle-filters {
- display:grid;grid-template-columns:minmax(0,400px) auto;justify-content:start;align-items:end;gap:8px;
+ display:grid;grid-template-columns:minmax(0,400px) auto auto;justify-content:start;align-items:end;gap:8px;
 }
 #vehicleView #vehicleFilterToggle {
  display:block;height:44px;padding-inline:16px;background:var(--field-paper);color:var(--field-text);
  border:1px solid var(--field-control);font:550 14px/1.2 var(--field-body);
 }
+#vehicleView .night-tools .vehicle-share {grid-column:3;grid-row:1;align-self:end}
+#vehicleView .night-tools .vehicle-share button {min-height:44px}
+#vehicleView .night-tools .vehicle-share span:empty {display:none}
 #vehicleView #vehicleFilterToggle[aria-expanded=true] {border-color:var(--field-orange)}
 #vehicleView #vehicleFilterFields {
  display:grid;grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px;
@@ -1463,7 +1488,7 @@ body.map-page .map-console #zoneName {background:var(--neon-apricot)}
  #vehicleView[data-layout=list] .vehicle-overview .vehicle-stats {padding:0 0 4px}
 }
 @media(max-width:720px) {
- #vehicleView .night-tools .vehicle-filters {grid-template-columns:minmax(0,1fr) auto}
+ #vehicleView .night-tools .vehicle-filters {grid-template-columns:minmax(0,1fr) auto auto}
 }
 
 /* The map and photography carry the color. Chrome shares one selection treatment. */
@@ -1787,8 +1812,13 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
      <label class="vehicle-select" data-car-filter>Marca del juego<select id="vehicleMaker"><option value="">Todas</option></select></label>
      <label class="vehicle-select" data-car-filter>Marca real<select id="vehicleRealMaker"><option value="">Todas</option></select></label>
      <label class="vehicle-select" id="vehicleStorageField">Maletero<select id="vehicleStorage"><option value="">Cualquier capacidad</option><option value="unknown">No confirmado</option></select></label>
-     <label class="vehicle-select" id="vehicleTrackerField">Localizador<select id="vehicleTracker"><option value="">Cualquier tipo</option><option value="none">Sin localizador</option><option value="standard">Estándar</option><option value="advanced">Avanzado</option><option value="military">Militar</option><option value="unknown">No confirmado</option></select></label>
+     <label class="vehicle-select" id="vehicleTrackerField">Localizador<select id="vehicleTracker"><option value="">Cualquier tipo</option><option value="none">Sin localizador</option><option value="standard">Estándar</option><option value="advanced">Avanzado</option><option value="military">Militar</option><option value="variable">Variable</option><option value="disputed">Por confirmar (fuentes en desacuerdo)</option><option value="unknown">No confirmado</option></select></label>
      <label class="vehicle-select">Ubicación<select id="vehicleScope"><option value="all">Todo</option><option value="known">Con ubicación</option><option value="mapped">En el mapa</option><option value="zone">En esta zona</option></select></label>
+     </div>
+     <div class="vehicle-share">
+      <button id="vehicleShare" type="button">Compartir</button>
+      <span id="vehicleShareStatus" class="muted" role="status"></span>
+      <input id="vehicleShareLink" type="url" aria-label="Enlace a estos resultados" readonly hidden>
      </div>
     </div>
    </div>
@@ -1843,6 +1873,14 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
    <div class="vehicle-compare-head">
     <h3 id="vehicleCompareTitle">Comparar vehículos</h3>
     <form method="dialog"><button class="btn secondary" type="submit" autofocus>Cerrar</button></form>
+   </div>
+   <div class="vehicle-compare-options">
+    <label><input id="vehicleCompareDifferences" type="checkbox"> Solo diferencias</label>
+    <div class="vehicle-share">
+     <button id="vehicleCompareShare" type="button">Copiar enlace</button>
+     <span id="vehicleCompareShareStatus" class="muted" role="status"></span>
+     <input id="vehicleCompareShareLink" type="url" aria-label="Enlace a esta comparación" readonly hidden>
+    </div>
    </div>
    <div id="vehicleCompareTable"></div>
   </dialog>
@@ -1997,7 +2035,7 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
   <button class="btn secondary" value="cancel" autofocus>Cerrar</button>
  </form>
 </dialog>
-<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span>Catálogo de vehículos, ubicaciones y fotos · <a href="https://gamemapa.com/en/gta-6/tools/vehicles-catalog/" target="_blank" rel="noopener">GameMapa</a> · <a href="https://leonidapedia.wiki/vehicles/spawn-finder" target="_blank" rel="noopener">LeonidaPedia</a> · <a href="https://www.leonidapedia.wiki/map/" target="_blank" rel="noopener">Cartografía de zonas</a> · <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase (fichas)</a> · <a href="https://www.dexerto.com/wikis/gta-6/vehicles-with-the-most-storage/" target="_blank" rel="noopener">Dexerto (maletero)</a> · <a href="https://www.rockpapershotgun.com/gta-6-vans" target="_blank" rel="noopener">Rock Paper Shotgun (furgonetas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=vehicle-spawn" target="_blank" rel="noopener">GTABase (mapa)</a> · <a href="https://gta-hub.eu/en/gta6/cars" target="_blank" rel="noopener">GTA HUB (datos técnicos)</a> · <a href="https://gtamapped.com/vehicles/values" target="_blank" rel="noopener">GTA Mapped (registro y venta)</a> · <a href="https://gtadb.gg/vehicles/" target="_blank" rel="noopener">GTADB.gg (fichas, plazas y fotos)</a> · <a href="https://www.leonidakit.com/en/vehicules/sirius.html" target="_blank" rel="noopener">LeonidaKit</a> · <a href="https://leonidamotorclub.com/gta-6/cars/reynolds-kit-car/" target="_blank" rel="noopener">Leonida Motor Club</a></span><span id="atlasVersion">Neon Mile v0.13.60</span></footer>
+<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span>Catálogo de vehículos, ubicaciones y fotos · <a href="https://gamemapa.com/en/gta-6/tools/vehicles-catalog/" target="_blank" rel="noopener">GameMapa</a> · <a href="https://leonidapedia.wiki/vehicles/spawn-finder" target="_blank" rel="noopener">LeonidaPedia</a> · <a href="https://www.leonidapedia.wiki/map/" target="_blank" rel="noopener">Cartografía de zonas</a> · <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase (fichas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=standout-vehicle" target="_blank" rel="noopener">GTABase (vehículos singulares)</a> · <a href="https://www.gtaboss.gg/gta-6/vehicles" target="_blank" rel="noopener">GTA Boss (especificaciones)</a> · <a href="https://gtadojo.com/guides/all-vans" target="_blank" rel="noopener">GTA Dojo (furgonetas)</a> · <a href="https://www.dexerto.com/wikis/gta-6/vehicles-with-the-most-storage/" target="_blank" rel="noopener">Dexerto (maletero)</a> · <a href="https://www.rockpapershotgun.com/gta-6-vans" target="_blank" rel="noopener">Rock Paper Shotgun (furgonetas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=vehicle-spawn" target="_blank" rel="noopener">GTABase (mapa)</a> · <a href="https://gta-hub.eu/en/gta6/cars" target="_blank" rel="noopener">GTA HUB (datos técnicos)</a> · <a href="https://gtamapped.com/vehicles/values" target="_blank" rel="noopener">GTA Mapped (registro y venta)</a> · <a href="https://gtadb.gg/vehicles/" target="_blank" rel="noopener">GTADB.gg (fichas, plazas y fotos)</a> · <a href="https://www.leonidakit.com/en/vehicules/sirius.html" target="_blank" rel="noopener">LeonidaKit</a> · <a href="https://leonidamotorclub.com/gta-6/cars/reynolds-kit-car/" target="_blank" rel="noopener">Leonida Motor Club</a></span><span id="atlasVersion">Neon Mile v0.13.61</span></footer>
 <script src="assets/vice-beach-route.js?v=01343"></script>
 <script src="assets/progress-sync-config.js?v=neon-beta1"></script>
 <script src="assets/landmarks.js?v=0137"></script><script src="assets/day-index.js?v=092"></script><script src="assets/poi-photo-index.js"></script><script src="assets/community-objectives.js?v=0121"></script><script src="assets/game-locations.js?v=0139"></script><script>
@@ -2194,6 +2232,17 @@ let guidePartIds = null;
 let roundMap = false;
 const roundRoute = '#mapa&vuelta=1';
 const roundListRoute = '#mapa&vuelta=lista';
+function toggleSavedPlace(id) {
+ const nextSaved = new Set(savedPlaces);
+ const added = !nextSaved.has(id);
+ if (added) nextSaved.add(id);
+ else nextSaved.delete(id);
+ let persisted = true;
+ try {localStorage.setItem(savedKey, JSON.stringify([...nextSaved]));} catch {persisted = false;}
+ savedPlaces = nextSaved;
+ return {added,persisted};
+}
+
 const roundPlaces = () => [...savedPlaces].map(id => byId.get(id));
 const roundPending = () => roundPlaces().filter(place => !done.has(place.id)).length;
 const defaultGuide = 'key-lento';
@@ -2326,7 +2375,7 @@ const guidePartRoute = () => guideCategory ? '&objetivos=' + guideCategory + (gu
 const zonePlaces = () => zones.get(activeZone)?.places || DATA;
 
 function viewRoute(tab, zone = activeZone, onlyPending = pendingMode) {
- if (tab === 'vehicle') return '#vehiculos';
+ if (tab === 'vehicle') return vehicleCatalogueHash;
  const query = new URLSearchParams();
  if (zone) query.set('zona', zone);
  if (tab === 'progress' && guides.has(zone) && onlyPending) {
@@ -2429,7 +2478,8 @@ function rememberRoute(guideLink) {
  history.replaceState({
   atlasRoute:location.hash, query:search.value, categories:[...categories],
   categoriesHidden, hide, progressScroll:$('progressList').scrollTop, guidePosition:currentGuide,
-  vehicleScroll:$('vehicleView').classList.contains('hidden') ? null : window.scrollY
+  vehicleScroll:$('vehicleView').classList.contains('hidden') ? null : window.scrollY,
+  vehicleRows:$('vehicleResults').children.length
  }, '', location.href);
 }
 
@@ -2531,12 +2581,16 @@ function readRoute() {
  if (tab === 'vehicle') {
   const hash = location.hash;
   loadVehicleGuide().then(() => {
-   if (location.hash !== hash) return;
+   if (location.hash !== hash || !vehicleCatalog) return;
+   restoreVehicleRoute(route, previous?.vehicleRows);
    if (previous?.vehicleScroll == null) $('garageTitle').focus({preventScroll:true});
    window.scrollTo(0, previous?.vehicleScroll ?? 0);
+   if (route.get('ver') === 'comparar' && vehicleCompareSlugs.size >= 2) openVehicleComparison();
   });
   return;
  }
+ if (vehiclePhotoDialog.open) vehiclePhotoDialog.close();
+ if (vehicleCompareDialog.open) vehicleCompareDialog.close();
  if (tab === 'guide') {
   if (previous?.guidePosition) guidePositions.set(activeGuide, previous.guidePosition);
   restoreGuide(previous?.guidePosition);
@@ -3172,13 +3226,7 @@ function renderDetail() {
  $('copyPlaceLink').onclick = event => copyPlaceLink(d, event.currentTarget);
  $('reportPlaceProblem').onclick = event => showFeedback(event.currentTarget, 'Problema');
  $('toggleSaved').onclick = () => {
-  const nextSaved = new Set(savedPlaces);
-  const added = !nextSaved.has(d.id);
-  if (added) nextSaved.add(d.id);
-  else nextSaved.delete(d.id);
-  let persisted = true;
-  try {localStorage.setItem(savedKey, JSON.stringify([...nextSaved]));} catch {persisted = false;}
-  savedPlaces = nextSaved;
+  const {added,persisted} = toggleSavedPlace(d.id);
   render();
   $('toggleSaved').focus({preventScroll:true});
   $('roundSaveStatus').textContent = persisted ? (added ? 'Añadido a tu próxima vuelta.' : 'Quitado de tu próxima vuelta.')
@@ -3531,17 +3579,18 @@ const vehicleFieldOrders = {
  'sell-high': {get:record => record.sellEstimate?.[0],direction:-1},
  'storage-low': {get:record => record.storageSlots,direction:1},
  'storage-high': {get:record => record.storageSlots,direction:-1},
- 'seats-low': {get:record => record.seats,direction:1},
- 'seats-high': {get:record => record.seats,direction:-1},
- 'tracker-low': {get:record => vehicleTrackerLabels[record.tracker],compare:zoneSort.compare,direction:1},
- 'tracker-high': {get:record => vehicleTrackerLabels[record.tracker],compare:zoneSort.compare,direction:-1}
+ 'seats-low': {get:record => vehicleSpecLabel(record,'seats') ? null : record.seats,direction:1},
+ 'seats-high': {get:record => vehicleSpecLabel(record,'seats') ? null : record.seats,direction:-1},
+ 'tracker-low': {get:record => vehicleTrackerLabels[vehicleTrackerValue(record)],compare:zoneSort.compare,direction:1},
+ 'tracker-high': {get:record => vehicleTrackerLabels[vehicleTrackerValue(record)],compare:zoneSort.compare,direction:-1}
 };
 const expandedVehicleDetails = new Set();
 const vehicleRatingLabels = ['Velocidad','Aceleración','Manejo en asfalto','Manejo fuera de asfalto'];
 const vehicleNumber = new Intl.NumberFormat('es-ES',{maximumFractionDigits:1});
 let vehicleCatalog;
 let vehicleCatalogBySlug;
-let vehiclePending = false;
+let vehicleLoad;
+let vehicleCatalogueHash = '#vehiculos';
 let vehicleType = '';
 let vehicleMatches = [];
 const vehiclePageSize = 12;
@@ -3558,7 +3607,7 @@ let activeVehicleArea;
 function vehicleAreaLink(area) {
  const key = vehicleKey(area);
  const label = vehicleAreaNames[area] || area;
- return '<a href="#mapa&area-vehiculo=' + key + '">' + safe(label) + '</a>';
+ return vehicleAreas.has(key) ? '<a href="#mapa&area-vehiculo=' + key + '">' + safe(label) + '</a>' : '<span>' + safe(label) + '</span>';
 }
 
 function vehicleAreaOnly() {
@@ -3609,13 +3658,12 @@ function vehicleAreaMatches(area, zone) {
   (zone.name === 'Vice Beach' && vehicleKey(name) === 'oceanbeach');
 }
 
-async function loadVehicleGuide() {
- if (vehiclePending) return;
- if (vehicleCatalog) {
-  if (scopeZoneOption.textContent !== 'En ' + zones.get(activeGuide).name) renderVehicleGuide();
-  return;
- }
- vehiclePending = true;
+function loadVehicleGuide() {
+ if (vehicleCatalog) return Promise.resolve();
+ return vehicleLoad ??= fetchVehicleCatalog().finally(() => { vehicleLoad = null; });
+}
+
+async function fetchVehicleCatalog() {
  $('vehicleRetry').hidden = true;
  $('vehicleStatus').textContent = 'Cargando catálogo de vehículos…';
  try {
@@ -3624,7 +3672,7 @@ async function loadVehicleGuide() {
   if (embedded) {
    records = JSON.parse(embedded.textContent);
   } else {
-   const response = await fetch('assets/vehicle-guide-data.json?v=01359');
+   const response = await fetch('assets/vehicle-guide-data.json?v=01361');
    if (!response.ok) throw Error('Catálogo no disponible');
    records = await response.json();
   }
@@ -3642,15 +3690,11 @@ async function loadVehicleGuide() {
     ...(record.alias ? spawns.get(vehicleKey(record.alias)) || [] : [])])]
   }));
   vehicleCatalogBySlug = new Map(vehicleCatalog.map(record => [record.slug,record]));
-  updateVehicleClasses();
   populateCarFilters();
   populateStorageFilter();
-  renderVehicleGuide();
  } catch {
   $('vehicleStatus').textContent = 'El catálogo de vehículos no se pudo cargar.';
   $('vehicleRetry').hidden = false;
- } finally {
-  vehiclePending = false;
  }
 }
 
@@ -3675,6 +3719,7 @@ function sortVehiclesInPlace(order) {
  const scroll = window.scrollY;
  vehicleSort.value = order;
  renderVehicleGuide({minimumRows:$('vehicleResults').children.length});
+ rememberVehicleRoute();
  window.scrollTo({top:scroll,behavior:'instant'});
 }
 
@@ -3727,6 +3772,79 @@ function updateVehicleControls() {
  vehicleDockSort.innerHTML = vehicleSort.innerHTML;
 }
 
+const vehicleRouteFilters = {
+ q:'vehicleSearch', categoria:'vehicleClass', marca:'vehicleMaker', marcaReal:'vehicleRealMaker',
+ maletero:'vehicleStorage', localizador:'vehicleTracker', ubicacion:'vehicleScope', orden:'vehicleSort'
+};
+
+function vehicleRouteHash(openCompare = false) {
+ const route = new URLSearchParams();
+ route.set('vehiculos','');
+ const defaults = {ubicacion:'all',orden:'name'};
+ if (vehicleType) route.set('tipo',vehicleType);
+ for (const [key,id] of Object.entries(vehicleRouteFilters)) {
+  const input = $(id);
+  if (!input.closest('[hidden]') && input.value && input.value !== defaults[key]) route.set(key,input.value);
+ }
+ if (route.get('ubicacion') === 'zone') route.set('guia',activeGuide);
+ if (vehicleCompareSlugs.size) {
+  for (const slug of vehicleCompareSlugs) route.append('comparar',slug);
+  if ($('vehicleCompareDifferences').checked) route.set('diferencias','1');
+  if (openCompare && vehicleCompareSlugs.size >= 2) route.set('ver','comparar');
+ }
+ return '#' + route.toString().replace(/^vehiculos=/,'vehiculos');
+}
+
+function rememberVehicleRoute() {
+ vehicleCatalogueHash = vehicleRouteHash();
+ if ($('vehicleView').classList.contains('hidden') || location.hash === vehicleCatalogueHash) return;
+ history.replaceState({...history.state,atlasRoute:vehicleCatalogueHash},'',vehicleCatalogueHash);
+}
+
+function restoreVehicleRoute(route, minimumRows = 0) {
+ const type = route.get('tipo') || '';
+ const kinds = [...$('vehicleKinds').querySelectorAll('button')];
+ vehicleType = kinds.some(button => button.value === type) ? type : '';
+ for (const button of kinds) button.setAttribute('aria-pressed',String(button.value === vehicleType));
+ updateVehicleControls();
+ updateVehicleClasses();
+ for (const [key,id] of Object.entries(vehicleRouteFilters)) {
+  const input = $(id);
+  const value = route.get(key) || '';
+  if (input === $('vehicleSearch')) input.value = value;
+  else input.value = [...input.options].some(option => option.value === value && !option.disabled)
+   ? value : input.options[0].value;
+ }
+ vehicleCompareSlugs.clear();
+ for (const slug of route.getAll('comparar')) {
+  if (vehicleCatalogBySlug.has(slug)) vehicleCompareSlugs.add(slug);
+  if (vehicleCompareSlugs.size === 3) break;
+ }
+ $('vehicleCompareDifferences').checked = route.get('diferencias') === '1';
+ renderVehicleGuide({minimumRows});
+ syncVehicleCompare();
+ vehicleCatalogueHash = vehicleRouteHash();
+}
+
+async function shareVehicleRoute(openCompare, status, input) {
+ const link = atlasURL + vehicleRouteHash(openCompare);
+ try {
+  await navigator.clipboard.writeText(link);
+  input.hidden = true;
+  status.textContent = 'Enlace copiado';
+ } catch {
+  input.hidden = false;
+  input.value = link;
+  input.select();
+  status.textContent = 'Copia este enlace';
+ }
+}
+
+function vehicleControlsChanged() {
+ renderVehicleGuide();
+ rememberVehicleRoute();
+}
+
 function renderVehicleGuide({minimumRows = 0} = {}) {
  if (!vehicleCatalog) return;
  const query = normalizeSearch($('vehicleSearch').value.trim()).split(/\s+/).filter(Boolean);
@@ -3746,15 +3864,17 @@ function renderVehicleGuide({minimumRows = 0} = {}) {
       (maker && (record.type !== 'car' || record.maker !== maker)) ||
       (realMaker && (record.type !== 'car' || !record.realBrands?.includes(realMaker))) ||
       (capacity && (!supportsVehicleStorage(record) || String(record.storageSlots ?? 'unknown') !== capacity)) ||
-      (tracker && (record.type === 'cycle' || (record.tracker || 'unknown') !== tracker)) ||
+      (tracker && (record.type === 'cycle' || vehicleTrackerValue(record) !== tracker)) ||
       !query.every(word => record.term.includes(word))) continue;
   const spawns = scope === 'zone' ? record.spawns.filter(place => zone.ids.has(place.id)) : record.spawns;
   const frequent = record.frequentAreas || [];
   const reported = record.reportedAreas || [];
-  const hasLocation = spawns.length || frequent.length || reported.length;
+  const reviewedArea = record.review?.location?.area;
+  const areas = reviewedArea ? [...frequent,...reported,reviewedArea] : [...frequent,...reported];
+  const hasLocation = spawns.length || areas.length;
   const show = scope === 'all' || (scope === 'known' && hasLocation) ||
    (scope === 'mapped' && spawns.length) ||
-   (scope === 'zone' && (spawns.length || [...frequent,...reported].some(area => vehicleAreaMatches(area,zone))));
+   (scope === 'zone' && (spawns.length || areas.some(area => vehicleAreaMatches(area,zone))));
   if (show) vehicleMatches.push({record,spawns});
  }
  const order = vehicleSort.value;
@@ -3817,7 +3937,7 @@ $('vehicleKinds').onclick = event => {
  updateVehicleControls();
  for (const item of $('vehicleKinds').children) item.setAttribute('aria-pressed',String(item === button));
  updateVehicleClasses();
- renderVehicleGuide();
+ vehicleControlsChanged();
 };
 vehicleView.onclick = event => {
  const photo = event.target.closest('button[data-vehicle-photo]');
@@ -3828,6 +3948,18 @@ vehicleView.onclick = event => {
  const compare = event.target.closest('button[data-vehicle-compare]');
  if (compare) {
   toggleVehicleCompare(compare.dataset.vehicleCompare);
+  return;
+ }
+ const save = event.target.closest('button[data-vehicle-round]');
+ if (save && byId.has(save.dataset.vehicleRound)) {
+  const id = save.dataset.vehicleRound;
+  const {added,persisted} = toggleSavedPlace(id);
+  for (const button of vehicleView.querySelectorAll('[data-vehicle-round="' + CSS.escape(id) + '"]')) {
+   button.setAttribute('aria-pressed',String(added));
+   button.textContent = added ? 'En mi vuelta' : 'Guardar en mi vuelta';
+  }
+  save.closest('.vehicle-locations').querySelector('[data-vehicle-round-status]').textContent = persisted
+   ? (added ? 'Añadido a tu próxima vuelta' : 'Quitado de tu próxima vuelta') : 'Cambio aplicado solo durante esta sesión';
   return;
  }
  const toggle = event.target.closest('button[data-vehicle-detail]');
@@ -3859,7 +3991,7 @@ vehicleView.onclick = event => {
    ledger.querySelector('[data-column="' + column + '"]').focus({preventScroll:true});
   } else {
    vehicleSort.value = order;
-   renderVehicleGuide();
+   vehicleControlsChanged();
    vehicleSort.focus();
   }
   return;
@@ -3877,13 +4009,15 @@ $('vehicleReset').onclick = () => {
  $('vehicleSearch').value = '';
  for (const id of ['vehicleClass','vehicleMaker','vehicleRealMaker','vehicleStorage','vehicleTracker']) $(id).value = '';
  $('vehicleScope').value = 'all';
- renderVehicleGuide();
+ vehicleControlsChanged();
  $('vehicleSearch').focus();
 };
-$('vehicleRetry').onclick = loadVehicleGuide;
+$('vehicleRetry').onclick = readRoute;
+$('vehicleShare').onclick = () => shareVehicleRoute(false,$('vehicleShareStatus'),$('vehicleShareLink'));
+$('vehicleCompareShare').onclick = () => shareVehicleRoute(true,$('vehicleCompareShareStatus'),$('vehicleCompareShareLink'));
 $('vehicleSearch').oninput = $('vehicleClass').onchange = $('vehicleScope').onchange =
  vehicleSort.onchange = vehicleMaker.onchange = vehicleRealMaker.onchange =
- vehicleStorage.onchange = vehicleTracker.onchange = renderVehicleGuide;
+ vehicleStorage.onchange = vehicleTracker.onchange = vehicleControlsChanged;
 $('vehicleMore').onclick = () => {
  const start = $('vehicleResults').children.length;
  appendVehicleCards(start);
@@ -3891,36 +4025,60 @@ $('vehicleMore').onclick = () => {
 };
 function vehicleHabitat(record, spawns) {
  const frequent = record.frequentAreas || [];
- const reported = record.reportedAreas || [];
- if (!frequent.length && !reported.length && !record.spawns.length) {
-  return '<p class="vehicle-location-empty muted">Sin ubicaciones conocidas</p>';
+ const reported = (record.reportedAreas || []).filter(area =>
+  !frequent.some(candidate => vehicleKey(candidate) === vehicleKey(area)));
+ const reviewed = record.review?.location;
+ const reviewedPoint = spawns.find(place => place.id === reviewed?.point);
+ const mapped = spawns.filter(place => place !== reviewedPoint);
+ const areas = [
+  ['Zonas frecuentes',frequent],['Apariciones reportadas',reported]
+ ].filter(([,names]) => names.length).map(([label,names]) =>
+  '<dl class="vehicle-habitat"><dt>' + label + '</dt><dd>' +
+  names.map(vehicleAreaLink).join('') + '</dd></dl>').join('');
+ const reviewedLocation = reviewed ? '<div class="vehicle-location"><strong>' +
+  (reviewed.kind === 'fixed' ? 'Punto fijo documentado' : 'Condiciones del reporte') +
+  '</strong>' + (reviewed.area && !reviewedPoint ? '<div>' + vehicleAreaLink(reviewed.area) + '</div>' : '') +
+  '<p>' + safe(reviewed.note) + '</p>' + (reviewedPoint ? vehiclePointActions(reviewedPoint) : '') + '</div>' : '';
+ const mapPoints = vehicleMapPoints(mapped);
+ if (!areas && !reviewedLocation && !mapPoints) {
+  return '<p class="vehicle-location-empty muted">' + (record.spawns.length
+   ? 'Sin puntos registrados en esta zona' : 'Sin ubicaciones conocidas') + '</p>';
  }
- if (!frequent.length && (spawns.length || !reported.length)) return '';
- const areas = frequent.length ? frequent : reported;
- return '<dl class="vehicle-habitat"><dt>' + (frequent.length ? 'Zonas habituales' : 'Apariciones registradas') +
-  '</dt><dd>' + areas.map(vehicleAreaLink).join('') + '</dd></dl>';
+ return '<section class="vehicle-locations" aria-label="Ubicaciones">' + reviewedLocation + areas + mapPoints +
+  '<span class="muted" data-vehicle-round-status role="status"></span></section>';
+}
+
+function vehiclePointActions(place, label = 'Ver punto en el mapa') {
+ const zone = zones.get(activeGuide).ids.has(place.id) ? activeGuide : '';
+ const saved = savedPlaces.has(place.id);
+ return '<div class="vehicle-location-actions"><a href="' + placeRoute(place,zone) + '">' + safe(label) + '</a>' +
+  '<button type="button" class="vehicle-round-save" data-vehicle-round="' + safe(place.id) + '" aria-pressed="' +
+  saved + '">' + (saved ? 'En mi vuelta' : 'Guardar en mi vuelta') + '</button></div>';
 }
 
 function vehicleMapPoints(spawns) {
  if (!spawns.length) return '';
- const byArea = new Map();
- for (const place of spawns) {
-  const name = place.area || 'Sin zona indicada';
-  if (!byArea.has(name)) byArea.set(name,[]);
-  byArea.get(name).push(place);
- }
- const ordered = [...byArea].sort(([a, first],[b, second]) => second.length - first.length || zoneSort.compare(a,b));
- const links = ordered.flatMap(([area,places]) => places.map((place,index) => {
-  const label = places.length > 1 ? area + ' · punto ' + (index + 1) : area;
-  const zone = zones.get(activeGuide).ids.has(place.id) ? activeGuide : '';
-  return '<a href="' + placeRoute(place,zone) + '">' + safe(label) + '</a>';
- })).join('');
  return '<details class="vehicle-details"><summary>' + spawns.length +
-  (spawns.length === 1 ? ' punto en el mapa' : ' puntos en el mapa') +
-  '</summary><div class="vehicle-spawns" aria-label="Puntos en el mapa">' + links + '</div></details>';
+  (spawns.length === 1 ? ' punto reportado en el mapa' : ' puntos reportados en el mapa') +
+  '</summary><ul class="vehicle-map-points">' + spawns.map(place =>
+   '<li>' + vehiclePointActions(place,place.area || 'Ver punto en el mapa') +
+   (place.note ? '<p class="muted">' + safe(place.note) + '</p>' : '') + '</li>').join('') +
+  '</ul></details>';
 }
 
-const vehicleTrackerLabels = {none:'Sin localizador',standard:'Estándar',advanced:'Avanzado',military:'Militar'};
+const vehicleTrackerLabels = {
+ none:'Sin localizador',standard:'Estándar',advanced:'Avanzado',military:'Militar',
+ variable:'Variable',disputed:'Por confirmar'
+};
+
+function vehicleSpecLabel(record, field) {
+ const status = record.review?.specs?.[field]?.status;
+ return status === 'variable' ? 'Variable' : status === 'disputed' ? 'Por confirmar' : '';
+}
+
+function vehicleTrackerValue(record) {
+ return record.review?.specs?.tracker?.status || record.tracker || 'unknown';
+}
 
 function storageLabel(capacity) {
  return vehicleNumber.format(capacity) + (capacity === 1 ? ' hueco' : ' huecos');
@@ -3973,11 +4131,11 @@ function vehicleFacts(className, facts, missingLabel) {
 
 function vehicleCharacteristics(record) {
  if (record.type === 'cycle') return '';
- const facts = [[vehicleFactMetrics[0],record.seats == null ? null : vehicleNumber.format(record.seats)]];
+ const facts = [[vehicleFactMetrics[0],vehicleSpecLabel(record,'seats') || (record.seats == null ? null : vehicleNumber.format(record.seats))]];
  if (supportsVehicleStorage(record)) {
   facts.push([vehicleFactMetrics[1],record.storageSlots == null ? null : storageLabel(record.storageSlots)]);
  }
- facts.push([vehicleFactMetrics[2],vehicleTrackerLabels[record.tracker] ?? 'No confirmado']);
+ facts.push([vehicleFactMetrics[2],vehicleTrackerLabels[vehicleTrackerValue(record)] ?? 'Por confirmar']);
  return vehicleFacts('vehicle-characteristics',facts,'No confirmado');
 }
 
@@ -4017,9 +4175,9 @@ function vehicleTechnical(record) {
 function vehicleContribution(record) {
  if (record.type === 'cycle') return '';
  const missing = [];
- if (record.seats == null) missing.push('plazas');
+ if (record.seats == null || vehicleSpecLabel(record,'seats')) missing.push('plazas');
  if (supportsVehicleStorage(record) && record.storageSlots == null) missing.push('maletero');
- if (!record.tracker) missing.push('localizador');
+ if (!record.tracker || vehicleSpecLabel(record,'tracker')) missing.push('localizador');
  if (record.type === 'car' && !record.realModel) missing.push('inspiración real');
  if (record.registration === 'yes' && record.registerCost == null) missing.push('coste de registro');
  if (record.registration === 'yes' && !record.sellEstimate?.length) missing.push('venta estimada');
@@ -4086,7 +4244,10 @@ function appendVehicleCards(start, minimumRows = 0) {
    ? '<dl class="vehicle-inspiration"><dt>Inspiración real</dt><dd>' + safe(record.realModel) + '</dd></dl>'
    : '';
   const performance = stats ? '<dl class="vehicle-stats" aria-label="Puntuaciones sobre 10">' + stats + '</dl>' : '';
-  const extra = vehicleTechnical(record) + vehicleHabitat(record, spawns) + vehicleMapPoints(spawns) + vehicleContribution(record) + inspiration;
+  const specNotes = Object.values(record.review?.specs || {}).map(({note}) => '<li>' + safe(note) + '</li>').join('');
+  const extra = vehicleHabitat(record, spawns) +
+   (specNotes ? '<ul class="vehicle-spec-notes muted">' + specNotes + '</ul>' : '') +
+   vehicleTechnical(record) + vehicleContribution(record) + inspiration;
   const open = expandedVehicleDetails.has(record.slug);
   const extraId = 'vehicle-detail-' + safe(record.slug);
   const toggle = extra || performance ? '<button class="vehicle-detail-toggle" type="button" data-vehicle-detail="' + safe(record.slug) +
@@ -4141,6 +4302,7 @@ function toggleVehicleCompare(slug) {
  if (vehicleCompareSlugs.has(slug)) vehicleCompareSlugs.delete(slug);
  else if (vehicleCompareSlugs.size < 3 && vehicleCatalogBySlug.has(slug)) vehicleCompareSlugs.add(slug);
  syncVehicleCompare();
+ rememberVehicleRoute();
 }
 
 $('vehicleCompareSelection').onclick = event => {
@@ -4155,33 +4317,54 @@ $('vehicleCompareSelection').onclick = event => {
 
 function compareStorage(record) {
  if (record.storageSlots != null) return storageLabel(record.storageSlots);
- return supportsVehicleStorage(record) ? 'No confirmado' : '—';
+ return supportsVehicleStorage(record) ? 'Por confirmar' : '—';
 }
 
-vehicleCompareOpen.onclick = () => {
+function renderVehicleComparison() {
  const vehicles = compareVehiclesSelected();
- if (vehicles.length < 2) return;
  const number = value => value == null ? '—' : vehicleNumber.format(value);
  const rows = [
   ['Categoría', record => vehicleClasses[record.workRole || record.class]],
-  ['Plazas', record => number(record.seats)],
-  ['Maletero', compareStorage],
-  ['Localizador', record => record.type === 'cycle' ? '—' : vehicleTrackerLabels[record.tracker] || 'No confirmado'],
+  ['Plazas', record => vehicleSpecLabel(record,'seats') || number(record.seats), record => vehicleSpecLabel(record,'seats') ? null : record.seats],
+  ['Maletero', compareStorage, record => record.storageSlots],
+  ['Localizador', record => record.type === 'cycle' ? '—' : vehicleTrackerLabels[record.tracker] || 'Por confirmar'],
   ['Coste de registro', record => record.registerCost == null
     ? record.registration === 'no' ? 'No admite registro' : '—'
-    : vehicleCurrency.format(record.registerCost)],
-  ['Venta estimada', record => saleLabel(record.sellEstimate) || '—'],
-  ...vehicleRatingLabels.map((label,index) => [label,record => number(record.ratings[index])]),
+    : vehicleCurrency.format(record.registerCost), record => record.registerCost, Math.min],
+  ['Venta estimada', record => saleLabel(record.sellEstimate) || '—', record => record.sellEstimate?.[0]],
+  ...vehicleRatingLabels.map((label,index) => [label,record => number(record.ratings[index]),record => record.ratings[index]]),
   ['Inspiración real', record => record.realModel || '—']
  ];
- $('vehicleCompareTable').innerHTML = '<table aria-label="Comparación lado a lado"><thead><tr><th scope="col">Dato</th>' +
+ const differencesOnly = $('vehicleCompareDifferences').checked;
+ const dataRows = rows.map(([label,display,measure,bestValue = Math.max]) => {
+  const values = vehicles.map(record => display(record) || '—');
+  const metrics = measure ? vehicles.map(measure) : [];
+  const comparable = metrics.filter(Number.isFinite);
+  const best = new Set(comparable).size > 1 ? bestValue(...comparable) : null;
+  if (differencesOnly && new Set(values).size === 1) return '';
+  return '<tr><th scope="row">' + safe(label) + '</th>' + values.map((value,index) =>
+   best !== null && metrics[index] === best
+    ? '<td class="vehicle-compare-best"><span class="sr-only">Mejor valor. </span>' + safe(value) + '</td>'
+    : '<td>' + safe(value) + '</td>').join('') + '</tr>';
+ }).join('');
+ const table = $('vehicleCompareTable');
+ table.innerHTML = '<table aria-label="Comparación lado a lado"><thead><tr><th scope="col">Dato</th>' +
   vehicles.map(record => '<th scope="col">' + vehiclePhoto(record) + '<span>' + safe(record.name) + '</span></th>').join('') +
-  '</tr></thead><tbody>' + rows.map(([label,value]) =>
-   '<tr><th scope="row">' + safe(label) + '</th>' +
-   vehicles.map(record => '<td>' + safe(value(record) || '—') + '</td>').join('') + '</tr>'
-  ).join('') + '</tbody></table>';
- for (const header of $('vehicleCompareTable').querySelectorAll('thead th')) loadVehiclePhoto(header);
- vehicleCompareDialog.showModal();
+  '</tr></thead><tbody>' + (dataRows || '<tr><td colspan="' + (vehicles.length + 1) +
+   '">Los datos de estos vehículos coinciden</td></tr>') + '</tbody></table>';
+ for (const header of table.querySelectorAll('thead th')) loadVehiclePhoto(header);
+}
+
+function openVehicleComparison() {
+ if (vehicleCompareSlugs.size < 2) return;
+ renderVehicleComparison();
+ if (!vehicleCompareDialog.open) vehicleCompareDialog.showModal();
+}
+
+vehicleCompareOpen.onclick = openVehicleComparison;
+$('vehicleCompareDifferences').onchange = () => {
+ renderVehicleComparison();
+ rememberVehicleRoute();
 };
 
 vehicleCompareDialog.addEventListener('close', () => vehicleCompareOpen.focus({preventScroll:true}));
