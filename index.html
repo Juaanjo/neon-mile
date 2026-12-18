@@ -1229,7 +1229,7 @@ body:not(.map-page) :is(#guideView .guide-intro h2,#progressView .progress-title
  letter-spacing:-.035em;text-transform:none;
 }
 body:not(.map-page) .garage-title {
- font-style:normal;color:var(--field-text);text-shadow:none;
+ font-size:clamp(28px,3.8vw,48px);font-style:normal;color:var(--field-text);text-shadow:none;
 }
 #vehicleView {padding-top:20px}
 .garage-head {
@@ -1245,7 +1245,6 @@ body:not(.map-page) .garage-title {
 .night-catalogue {display:grid;gap:12px}
 .night-tools {min-width:0}
 .night-results {min-width:0}
-body:not(.map-page) #vehicleView .vehicle-filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #vehicleView .vehicle-filters :is(input,select),#vehicleView #vehicleSort {
  height:44px;min-height:44px;border-radius:4px;background:var(--neon-night-raised);
 }
@@ -1287,17 +1286,12 @@ body.map-page .map-console #zoneName {background:var(--neon-apricot)}
 #progressView .progress-title .progress-number strong {font-family:var(--field-display)}
 @media(min-width:660px) {
  .garage-head {grid-template-columns:auto minmax(0,1fr);gap:16px}
- .garage-title {margin-bottom:12px}
+ .garage-title {margin-bottom:8px}
  .vehicle-kinds {justify-self:end}
  .vehicle-kinds button {padding-inline:clamp(9px,1.6vw,22px)}
  #vehicleView .vehicle-list {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:1040px) {
- .night-catalogue {grid-template-columns:minmax(225px,23%) minmax(0,1fr);gap:20px}
- .night-tools {padding-right:16px;border-right:1px solid var(--field-line)}
- body:not(.map-page) #vehicleView .vehicle-filters {grid-template-columns:minmax(0,1fr);position:sticky;top:16px}
-
- #vehicleStatus {margin:0}
  #vehicleView .vehicle-list {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:365px) {
@@ -1328,37 +1322,111 @@ body.map-page .map-console #zoneName {background:var(--neon-apricot)}
 #vehicleView[data-layout=list] .vehicle-list {grid-template-columns:minmax(0,1fr);gap:0}
 .vehicle-overview,.vehicle-extra {display:grid;gap:8px;min-width:0}
 .vehicle-overview:empty,.vehicle-extra:empty {display:none}
+#vehicleView .night-tools .vehicle-filters {
+ display:grid;grid-template-columns:minmax(0,400px) auto;justify-content:start;align-items:end;gap:8px;
+}
+#vehicleView #vehicleFilterToggle {
+ display:block;height:44px;padding-inline:16px;background:var(--field-paper);color:var(--field-text);
+ border:1px solid var(--field-control);font:550 14px/1.2 var(--field-body);
+}
+#vehicleView #vehicleFilterToggle[aria-expanded=true] {border-color:var(--field-orange)}
+#vehicleView #vehicleFilterFields {
+ display:grid;grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px;
+}
+#vehicleView #vehicleFilterToggle[aria-expanded=false] + #vehicleFilterFields {display:none}
+.vehicle-ledger-head,.vehicle-value-label {display:none}
 #vehicleView[data-layout=list] .vehicle-entry {
- grid-template-columns:minmax(76px,25%) minmax(0,1fr);
- grid-template-rows:auto auto;gap:4px 12px;padding:12px 0;align-items:start;
+ grid-template-columns:72px minmax(0,1fr);
+ grid-template-rows:auto auto;gap:4px 12px;padding:8px 0;align-items:center;
 }
 #vehicleView[data-layout=list] .vehicle-spec-sheet {grid-column:1/-1}
-#vehicleView[data-layout=list] .vehicle-image {max-width:180px;width:100%}
-#vehicleView[data-layout=list] .vehicle-identity h3 {font-size:17px}
+#vehicleView[data-layout=list] .vehicle-identity h3 {font-size:15px}
 #vehicleView[data-layout=list] .vehicle-identity p {font-size:12px}
 #vehicleView[data-layout=list] .vehicle-detail-toggle {display:block;text-align:left}
+#vehicleView[data-layout=list] .vehicle-card-actions {gap:0 12px}
 #vehicleView[data-layout=list] .vehicle-entry:not([data-detail-open]) .vehicle-extra {display:none}
 #vehicleView[data-layout=list] .vehicle-extra {padding:8px 0 4px;border-top:1px solid var(--field-line)}
-#vehicleView[data-layout=list] .vehicle-overview:has(.vehicle-values) {
- grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:12px;row-gap:4px;
-}
-#vehicleView[data-layout=list] .vehicle-overview .vehicle-stats {grid-column:1/-1;padding-bottom:8px}
-#vehicleView[data-layout=list] .vehicle-stats dd {font-size:17px}
-#vehicleView[data-layout=list] .vehicle-stats .vehicle-metric {min-height:32px}
 #vehicleView[data-layout=list] .vehicle-characteristics {margin:0;padding:0;border:0}
-#vehicleView[data-layout=list] .vehicle-values {
- border-left:1px solid var(--field-line);padding-inline-start:12px;gap:8px;
-}
 #vehicleView[data-layout=list] .vehicle-values dd {line-height:1.25}
-@media(min-width:1040px) {
- #vehicleView[data-layout=list] .vehicle-entry {
-  grid-template-columns:minmax(96px,13%) minmax(144px,22%) minmax(0,1fr);grid-template-rows:auto;
+@media(min-width:960px) {
+ .night-catalogue {
+  grid-template-columns:minmax(0,1fr) minmax(420px,1.3fr);column-gap:20px;row-gap:0;
  }
- #vehicleView[data-layout=list] .vehicle-spec-sheet {grid-column:3}
+ .night-results {display:contents}
+ .night-tools {padding-bottom:8px}
+ .night-tools:has(#vehicleFilterToggle[aria-expanded=true]) {grid-column:1/-1}
+ .night-result-bar {align-self:end}
+ .night-tools:has(#vehicleFilterToggle[aria-expanded=true]) + .night-results .night-result-bar,
+ .night-results > :not(.night-result-bar) {grid-column:1/-1}
+ .night-tools:has(#vehicleFilterToggle[aria-expanded=false]) + .night-results .night-result-bar {
+  border-bottom:0;padding-bottom:8px;
+ }
+ .vehicle-result-head .vehicle-sort {width:min(100%,300px)}
+ #vehicleView[data-layout=list] {
+  --vehicle-columns:56px minmax(140px,1.35fr) minmax(0,2fr) minmax(0,1.6fr) minmax(0,1.45fr);
+  --vehicle-column-gap:12px;
+  --vehicle-fact-columns:minmax(36px,.54fr) minmax(48px,.85fr) minmax(0,1.25fr);
+ }
+ #vehicleView[data-layout=list] .vehicle-list {margin-top:0}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-ledger-head:not(:empty),
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-entry {
+  display:grid;grid-template-columns:var(--vehicle-columns);column-gap:var(--vehicle-column-gap);
+  row-gap:0;grid-template-rows:auto;align-items:center;
+ }
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-ledger-head {
+  min-height:40px;border-bottom:1px solid var(--field-line);color:var(--field-muted);font-size:12px;
+ }
+ .vehicle-ledger-model {grid-column:1/3}
+ .vehicle-ledger-ratings,.vehicle-ledger-facts,.vehicle-ledger-prices {display:grid;align-items:center;gap:8px;min-width:0}
+ .vehicle-ledger-ratings {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .vehicle-ledger-facts {grid-template-columns:var(--vehicle-fact-columns)}
+ .vehicle-ledger-prices {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #vehicleView .vehicle-ledger-head .vehicle-metric {min-height:40px;font-size:12px}
+ #vehicleView[data-layout=list][data-road-catalogue] :is(.vehicle-spec-sheet,.vehicle-overview) {display:contents}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-entry {min-height:64px;padding-block:4px}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-entry:hover {background:var(--field-paper)}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-entry > .vehicle-image {grid-column:1;grid-row:1}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-identity {grid-column:2;grid-row:1}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-identity h3 {font-size:14px}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-identity p {margin:0;line-height:1.2}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-card-actions button {min-height:24px}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-overview :is(.vehicle-stats,.vehicle-characteristics,.vehicle-values) {
+  grid-row:1;align-items:center;padding:0;gap:8px;
+ }
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-overview .vehicle-stats {grid-column:3}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-characteristics {
+  grid-column:4;grid-template-columns:var(--vehicle-fact-columns);
+ }
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-characteristics > div:last-child {grid-column:3}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-values {grid-column:5}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-overview :is(dt) {display:none}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-overview dd {margin:0}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-overview .vehicle-stats dd {font-size:16px}
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-value-label {
+  display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+ }
+ #vehicleView[data-layout=list][data-road-catalogue] .vehicle-extra {
+  grid-column:2/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+ }
+}
+@media(max-width:959px) {
+ #vehicleView[data-layout=list] .vehicle-list {margin-top:4px}
+ #vehicleView[data-layout=list] .vehicle-detail-toggle,
+ #vehicleView[data-layout=list] .vehicle-compare-toggle {min-height:32px}
+ #vehicleView[data-layout=list] .vehicle-entry[data-road-vehicle]:not([data-detail-open]) :is(.vehicle-characteristics,.vehicle-values) {display:none}
+ #vehicleView[data-layout=list] .vehicle-stats .vehicle-metric {min-height:24px}
+ #vehicleView[data-layout=list] .vehicle-stats dd {font-size:16px}
+ #vehicleView[data-layout=list] .vehicle-identity p {margin:0}
+ #vehicleView[data-layout=list] .vehicle-entry {align-items:center}
+ #vehicleView[data-layout=list] .vehicle-identity {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;
+ }
+ #vehicleView[data-layout=list] .vehicle-identity p {grid-row:2}
+ #vehicleView[data-layout=list] .vehicle-card-actions {grid-column:2;grid-row:1/3;gap:0 8px}
+ #vehicleView[data-layout=list] .vehicle-overview .vehicle-stats {padding:0 0 4px}
 }
 @media(max-width:720px) {
- #vehicleView[data-layout=list] .vehicle-overview:has(.vehicle-values) {grid-template-columns:minmax(0,1fr)}
- #vehicleView[data-layout=list] .vehicle-values {border-left:0;padding:0}
+ #vehicleView .night-tools .vehicle-filters {grid-template-columns:minmax(0,1fr) auto}
 }
 
 /* The map and photography carry the color. Chrome shares one selection treatment. */
@@ -1441,8 +1509,8 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
  #guideView .chapter-buttons {grid-template-columns:repeat(5,minmax(0,1fr))}
  #guideView .chapter-buttons button {font-size:12px;padding-inline:4px}
  .garage-head {grid-template-columns:minmax(0,1fr)}
- .vehicle-kinds {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
- .vehicle-kinds button {padding-inline:4px}
+ .vehicle-kinds {display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%}
+ .vehicle-kinds button {flex:1 0 auto;padding-inline:6px}
  .vehicle-result-head {grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
  .vehicle-result-head .vehicle-sort {grid-row:2;grid-column:1/-1;width:100%;justify-self:stretch}
  .vehicle-result-head .vehicle-layout-picker {grid-row:1;grid-column:2}
@@ -1656,7 +1724,7 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
    <div id="guideObjectiveLists" class="guide-objective-grid"></div>
   </section>
  </section>
- <section id="vehicleView" class="hidden" aria-labelledby="garageTitle">
+ <section id="vehicleView" class="hidden" aria-labelledby="garageTitle" data-road-catalogue>
   <header class="garage-head">
    <h2 class="garage-title" id="garageTitle" tabindex="-1">Vehículos</h2>
    <div id="vehicleKinds" class="vehicle-kinds" role="group" aria-label="Tipo de vehículo">
@@ -1720,6 +1788,7 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
      </div>
      <div class="vehicle-results-tools"><button type="button" id="vehicleReset" hidden>Limpiar filtros</button><p id="vehicleOrderNote" class="muted" hidden></p></div>
     </div>
+    <div id="vehicleLedgerHead" class="vehicle-ledger-head"></div>
     <ul class="vehicle-list" id="vehicleResults"></ul>
     <button id="vehicleMore" type="button" class="btn secondary" hidden>Mostrar más vehículos</button>
     <button id="vehicleRetry" type="button" class="btn secondary" hidden>Reintentar</button>
@@ -1880,7 +1949,7 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
   <button class="btn secondary" value="cancel" autofocus>Cerrar</button>
  </form>
 </dialog>
-<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span>Catálogo de vehículos, ubicaciones y fotos · <a href="https://gamemapa.com/en/gta-6/tools/vehicles-catalog/" target="_blank" rel="noopener">GameMapa</a> · <a href="https://leonidapedia.wiki/vehicles/spawn-finder" target="_blank" rel="noopener">LeonidaPedia</a> · <a href="https://www.leonidapedia.wiki/map/" target="_blank" rel="noopener">Cartografía de zonas</a> · <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase (fichas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=vehicle-spawn" target="_blank" rel="noopener">GTABase (mapa)</a> · <a href="https://gta-hub.eu/en/gta6/cars" target="_blank" rel="noopener">GTA HUB (datos técnicos)</a> · <a href="https://gtamapped.com/vehicles/values" target="_blank" rel="noopener">GTA Mapped (registro y venta)</a> · <a href="https://gtadb.gg/vehicles/" target="_blank" rel="noopener">GTADB.gg (fichas, plazas y fotos)</a> · <a href="https://www.leonidakit.com/en/vehicules/sirius.html" target="_blank" rel="noopener">LeonidaKit</a> · <a href="https://leonidamotorclub.com/gta-6/cars/reynolds-kit-car/" target="_blank" rel="noopener">Leonida Motor Club</a></span><span id="atlasVersion">Neon Mile v0.13.56</span></footer>
+<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span>Catálogo de vehículos, ubicaciones y fotos · <a href="https://gamemapa.com/en/gta-6/tools/vehicles-catalog/" target="_blank" rel="noopener">GameMapa</a> · <a href="https://leonidapedia.wiki/vehicles/spawn-finder" target="_blank" rel="noopener">LeonidaPedia</a> · <a href="https://www.leonidapedia.wiki/map/" target="_blank" rel="noopener">Cartografía de zonas</a> · <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase (fichas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=vehicle-spawn" target="_blank" rel="noopener">GTABase (mapa)</a> · <a href="https://gta-hub.eu/en/gta6/cars" target="_blank" rel="noopener">GTA HUB (datos técnicos)</a> · <a href="https://gtamapped.com/vehicles/values" target="_blank" rel="noopener">GTA Mapped (registro y venta)</a> · <a href="https://gtadb.gg/vehicles/" target="_blank" rel="noopener">GTADB.gg (fichas, plazas y fotos)</a> · <a href="https://www.leonidakit.com/en/vehicules/sirius.html" target="_blank" rel="noopener">LeonidaKit</a> · <a href="https://leonidamotorclub.com/gta-6/cars/reynolds-kit-car/" target="_blank" rel="noopener">Leonida Motor Club</a></span><span id="atlasVersion">Neon Mile v0.13.57</span></footer>
 <script src="assets/vice-beach-route.js?v=01343"></script>
 <script src="assets/progress-sync-config.js?v=neon-beta1"></script>
 <script src="assets/landmarks.js?v=0137"></script><script src="assets/day-index.js?v=092"></script><script src="assets/poi-photo-index.js"></script><script src="assets/community-objectives.js?v=0121"></script><script src="assets/game-locations.js?v=0139"></script><script>
@@ -3587,6 +3656,7 @@ function updateVehicleControls() {
  $('vehicleStorageField').hidden = vehicleType === 'cycle' || vehicleType === 'boat';
  $('vehicleTrackerField').hidden = vehicleType === 'cycle';
  const road = !unpaginatedVehicleTypes.has(vehicleType);
+ vehicleView.toggleAttribute('data-road-catalogue',road);
  for (const group of vehicleSort.querySelectorAll('optgroup')) {
   const hidden = group.hasAttribute('data-road-order') ? !road : vehicleType === 'cycle';
   group.hidden = group.disabled = hidden;
@@ -3652,6 +3722,8 @@ function renderVehicleGuide() {
  const count = vehicleMatches.length;
  const status = vehicleNumber.format(count) + (count === 1 ? ' vehículo' : ' vehículos');
  $('vehicleStatus').textContent = count ? status : 'No hay vehículos que coincidan con estos filtros.';
+ const ledger = $('vehicleLedgerHead');
+ if (ledger) ledger.innerHTML = count ? vehicleLedgerHead() : '';
  $('vehicleResults').replaceChildren();
  appendVehicleCards(0);
 }
@@ -3714,9 +3786,12 @@ vehicleView.onclick = event => {
  if (metric) {
   const order = metric.dataset.order;
   if (vehicleSort.value === order) return;
+  const ledger = $('vehicleLedgerHead');
+  const column = ledger?.contains(metric) && metric.dataset.column;
   vehicleSort.value = order;
   renderVehicleGuide();
-  vehicleSort.focus();
+  if (column) ledger.querySelector('[data-column="' + column + '"]').focus();
+  else vehicleSort.focus();
   return;
  }
  const link = event.target.closest('a[href^="#"]');
@@ -3778,41 +3853,58 @@ function storageLabel(capacity) {
  return vehicleNumber.format(capacity) + (capacity === 1 ? ' hueco' : ' huecos');
 }
 
-function vehicleMetric(label, criteria, ascendingFirst = false) {
- const [first, second] = criteria;
+function vehicleMetric(label, criteria, ascendingFirst = false, caption = label) {
+ const [first, second] = criteria ?? [];
+ if (!first) return safe(caption);
  const order = vehicleSort.value;
  const next = order === first && second ? second : first;
  const option = vehicleSort.querySelector('option[value="' + next + '"]');
- if (!option || option.disabled) return safe(label);
+ if (!option || option.disabled) return safe(caption);
  const active = order === first || order === second;
  const ascending = next === first ? ascendingFirst : !ascendingFirst;
  const direction = criteria[0].startsWith('tracker') ? (ascending ? 'de A a Z' : 'de Z a A') :
   (ascending ? 'de menor a mayor' : 'de mayor a menor');
  const arrow = (order === first ? ascendingFirst : !ascendingFirst) ? '↑' : '↓';
- return '<button class="vehicle-metric" type="button" data-order="' + next +
+ return '<button class="vehicle-metric" type="button" data-column="' + first + '" data-order="' + next +
   '" aria-label="Ordenar por ' + safe(label.toLowerCase()) + ' ' + direction +
-  '" aria-pressed="' + active + '">' + safe(label) +
+  '" aria-pressed="' + active + '">' + safe(caption) +
   (active ? ' <span aria-hidden="true">' + arrow + '</span>' : '') + '</button>';
 }
 
+const vehicleFactMetrics = [
+ ['Plazas',['seats-high','seats-low']],
+ ['Maletero',['storage-high','storage-low']],
+ ['Localizador',['tracker-low','tracker-high'],true]
+];
+const vehiclePriceMetrics = [
+ ['Coste de registro',['register-high','register-low']],
+ ['Venta estimada',['sell-high','sell-low']]
+];
+const vehicleRatingCaptions = ['Velocidad','Aceleración','Asfalto','Fuera de asfalto'];
+
+function vehicleLedgerHead() {
+ return '<span class="vehicle-ledger-model">Vehículo</span><div class="vehicle-ledger-ratings">' +
+  vehicleRatingLabels.map((label,index) => vehicleMetric(label,[String(index)],false,vehicleRatingCaptions[index])).join('') +
+  '</div><div class="vehicle-ledger-facts">' + vehicleFactMetrics.map(metric => vehicleMetric(...metric)).join('') +
+  '</div><div class="vehicle-ledger-prices">' +
+  vehiclePriceMetrics.map(([label,criteria],index) => vehicleMetric(label,criteria,false,index ? 'Venta est.' : 'Registro')).join('') +
+  '</div>';
+}
+
 function vehicleFacts(className, facts, missingLabel) {
- return '<dl class="' + className + '">' + facts.map(([label,value]) =>
-  '<div><dt>' + label + '</dt><dd>' + (value == null ?
-   '<span class="vehicle-unconfirmed" aria-hidden="true">—</span>' +
+ return '<dl class="' + className + '">' + facts.map(([metric,value]) =>
+  '<div><dt>' + vehicleMetric(...metric) + '</dt><dd><span class="vehicle-value-label">' + metric[0] + ': </span>' +
+  (value == null ? '<span class="vehicle-unconfirmed" aria-hidden="true">—</span>' +
    '<span class="sr-only">' + missingLabel + '</span>' : safe(value)) + '</dd></div>').join('') + '</dl>';
 }
 
 function vehicleCharacteristics(record) {
  if (record.type === 'cycle') return '';
- const facts = [
-  [vehicleMetric('Plazas',['seats-high','seats-low']),record.seats == null ? null : vehicleNumber.format(record.seats)]
- ];
+ const facts = [[vehicleFactMetrics[0],record.seats == null ? null : vehicleNumber.format(record.seats)]];
  if (supportsVehicleStorage(record)) {
-  facts.push([vehicleMetric('Maletero',['storage-high','storage-low']),
-   record.storageSlots == null ? null : storageLabel(record.storageSlots)]);
+  facts.push([vehicleFactMetrics[1],record.storageSlots == null ? null : storageLabel(record.storageSlots)]);
  }
- facts.push([vehicleMetric('Localizador',['tracker-low','tracker-high'],true),
-  vehicleTrackerLabels[record.tracker] ?? 'No confirmado']);
+ facts.push([vehicleFactMetrics[2],vehicleTrackerLabels[record.tracker] ?? 'No confirmado']);
  return vehicleFacts('vehicle-characteristics',facts,'No confirmado');
 }
 
@@ -3825,9 +3917,9 @@ function saleLabel(prices = []) {
 function vehicleValues(record) {
  if (unpaginatedVehicleTypes.has(record.type)) return '';
  return vehicleFacts('vehicle-values',[
-  [vehicleMetric('Coste de registro',['register-high','register-low']),
+  [vehiclePriceMetrics[0],
    record.registerCost == null ? null : vehicleCurrency.format(record.registerCost)],
-  [vehicleMetric('Venta estimada',['sell-high','sell-low']),saleLabel(record.sellEstimate) || null]
+  [vehiclePriceMetrics[1],saleLabel(record.sellEstimate) || null]
  ],'Sin precio confirmado');
 }
 
@@ -3889,9 +3981,10 @@ function appendVehicleCards(start) {
  const end = unpaginatedVehicleTypes.has(vehicleType) || branded ? vehicleMatches.length : start + vehiclePageSize;
  const cards = vehicleMatches.slice(start,end).map(({record,spawns}) => {
   const stats = record.ratings.map((value,index) =>
-   '<div><dt>' + vehicleMetric(vehicleRatingLabels[index],[String(index)]) +
-   '</dt><dd' + (value == null ? ' aria-label="Sin dato">—' :
-   '>' + vehicleNumber.format(value)) + '</dd></div>').join('');
+   '<div><dt>' + vehicleMetric(vehicleRatingLabels[index],[String(index)],false,vehicleRatingCaptions[index]) +
+   '</dt><dd><span class="vehicle-value-label">' + vehicleRatingLabels[index] + ': </span>' +
+   (value == null ? '<span aria-hidden="true">—</span><span class="sr-only">Sin dato</span>' : vehicleNumber.format(value)) +
+   '</dd></div>').join('');
   const photo = vehiclePhoto(record);
   const context = [record.maker,vehicleClasses[record.workRole || record.class]].filter(Boolean).map(safe).join(' · ');
   const inspiration = record.type === 'car' && record.realModel
@@ -3901,15 +3994,16 @@ function appendVehicleCards(start) {
   const extra = vehicleTechnical(record) + vehicleHabitat(record, spawns) + vehicleMapPoints(spawns) + vehicleContribution(record) + inspiration;
   const open = expandedVehicleDetails.has(record.slug);
   const extraId = 'vehicle-detail-' + safe(record.slug);
-  const toggle = extra ? '<button class="vehicle-detail-toggle" type="button" data-vehicle-detail="' + safe(record.slug) +
+  const toggle = extra || performance ? '<button class="vehicle-detail-toggle" type="button" data-vehicle-detail="' + safe(record.slug) +
    '" aria-controls="' + extraId + '" aria-expanded="' + open + '">' + (open ? 'Ocultar ficha' : 'Ver ficha') + '</button>' : '';
   const compare = '<button class="vehicle-compare-toggle" type="button" data-vehicle-compare="' + safe(record.slug) +
    '" aria-label="Comparar ' + safe(record.name) + '" aria-pressed="false">Comparar</button>';
-  return '<li class="vehicle-row"><article class="vehicle-entry"' + (open ? ' data-detail-open' : '') + '>' + photo +
+  return '<li class="vehicle-row"><article class="vehicle-entry"' +
+   (unpaginatedVehicleTypes.has(record.type) ? '' : ' data-road-vehicle') + (open ? ' data-detail-open' : '') + '>' + photo +
    '<div class="vehicle-identity"><h3 tabindex="-1">' + safe(record.name) + '</h3><p>' + context +
-   '</p><div class="vehicle-card-actions">' + toggle + compare + '</div></div><div class="vehicle-spec-sheet"><div class="vehicle-overview">' +
+   '</p><div class="vehicle-card-actions">' + toggle + compare + '</div></div><div class="vehicle-spec-sheet" id="' + extraId + '"><div class="vehicle-overview">' +
    performance + vehicleCharacteristics(record) + vehicleValues(record) +
-   '</div><div class="vehicle-extra" id="' + extraId + '">' + extra + '</div></div></article></li>';
+   '</div><div class="vehicle-extra">' + extra + '</div></div></article></li>';
  }).join('');
  $('vehicleResults').insertAdjacentHTML('beforeend',cards);
  for (const row of [...$('vehicleResults').children].slice(start)) {
