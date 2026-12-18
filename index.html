@@ -1203,6 +1203,22 @@ body:not(.map-page) #vehicleView .vehicle-filters {grid-template-columns:repeat(
 #vehiclePhotoImage[hidden] {display:none}
 #vehiclePhotoDialog::backdrop {background:#0b0c11bf}
 .vehicle-location-empty {margin:0;font-size:13px}
+
+.vehicle-dock-sort {display:none}
+@media(max-width:720px) {
+ body:not(.map-page) .masthead .tabs:has(#vehicleTab.active) {
+  grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,.9fr);
+ }
+ .tabs:has(#vehicleTab.active) .vehicle-dock-sort {
+  position:relative;display:grid;place-items:center;
+  border-inline-start:1px solid var(--field-line);color:var(--field-muted);
+  font:550 12px/1.2 var(--field-body);
+ }
+ .vehicle-dock-sort select {
+  position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;
+ }
+ .vehicle-dock-sort:focus-within {outline:2px solid var(--field-orange);outline-offset:-4px}
+}
 :root {
  --neon-night:#15151b;
  --neon-night-raised:#1e1f28;
@@ -1554,6 +1570,9 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
    <button id="guideTab" aria-controls="guideView" aria-pressed="false" type="button">Guías</button>
    <button id="vehicleTab" aria-controls="vehicleView" aria-pressed="false" type="button">Vehículos</button>
    <button id="progressTab" aria-controls="progressView" aria-pressed="false" type="button">Mi progreso</button>
+   <label class="vehicle-dock-sort"><span aria-hidden="true">Ordenar</span>
+    <select id="vehicleDockSort" aria-label="Ordenar vehículos"></select>
+   </label>
   </nav>
   <button id="feedbackButton" type="button" aria-haspopup="dialog" aria-controls="feedbackDialog">Buzón</button>
  </div>
@@ -1975,7 +1994,7 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
   <button class="btn secondary" value="cancel" autofocus>Cerrar</button>
  </form>
 </dialog>
-<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span>Catálogo de vehículos, ubicaciones y fotos · <a href="https://gamemapa.com/en/gta-6/tools/vehicles-catalog/" target="_blank" rel="noopener">GameMapa</a> · <a href="https://leonidapedia.wiki/vehicles/spawn-finder" target="_blank" rel="noopener">LeonidaPedia</a> · <a href="https://www.leonidapedia.wiki/map/" target="_blank" rel="noopener">Cartografía de zonas</a> · <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase (fichas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=vehicle-spawn" target="_blank" rel="noopener">GTABase (mapa)</a> · <a href="https://gta-hub.eu/en/gta6/cars" target="_blank" rel="noopener">GTA HUB (datos técnicos)</a> · <a href="https://gtamapped.com/vehicles/values" target="_blank" rel="noopener">GTA Mapped (registro y venta)</a> · <a href="https://gtadb.gg/vehicles/" target="_blank" rel="noopener">GTADB.gg (fichas, plazas y fotos)</a> · <a href="https://www.leonidakit.com/en/vehicules/sirius.html" target="_blank" rel="noopener">LeonidaKit</a> · <a href="https://leonidamotorclub.com/gta-6/cars/reynolds-kit-car/" target="_blank" rel="noopener">Leonida Motor Club</a></span><span id="atlasVersion">Neon Mile v0.13.58</span></footer>
+<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span>Catálogo de vehículos, ubicaciones y fotos · <a href="https://gamemapa.com/en/gta-6/tools/vehicles-catalog/" target="_blank" rel="noopener">GameMapa</a> · <a href="https://leonidapedia.wiki/vehicles/spawn-finder" target="_blank" rel="noopener">LeonidaPedia</a> · <a href="https://www.leonidapedia.wiki/map/" target="_blank" rel="noopener">Cartografía de zonas</a> · <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase (fichas)</a> · <a href="https://www.dexerto.com/wikis/gta-6/vehicles-with-the-most-storage/" target="_blank" rel="noopener">Dexerto (maletero)</a> · <a href="https://www.rockpapershotgun.com/gta-6-vans" target="_blank" rel="noopener">Rock Paper Shotgun (furgonetas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=vehicle-spawn" target="_blank" rel="noopener">GTABase (mapa)</a> · <a href="https://gta-hub.eu/en/gta6/cars" target="_blank" rel="noopener">GTA HUB (datos técnicos)</a> · <a href="https://gtamapped.com/vehicles/values" target="_blank" rel="noopener">GTA Mapped (registro y venta)</a> · <a href="https://gtadb.gg/vehicles/" target="_blank" rel="noopener">GTADB.gg (fichas, plazas y fotos)</a> · <a href="https://www.leonidakit.com/en/vehicules/sirius.html" target="_blank" rel="noopener">LeonidaKit</a> · <a href="https://leonidamotorclub.com/gta-6/cars/reynolds-kit-car/" target="_blank" rel="noopener">Leonida Motor Club</a></span><span id="atlasVersion">Neon Mile v0.13.59</span></footer>
 <script src="assets/vice-beach-route.js?v=01343"></script>
 <script src="assets/progress-sync-config.js?v=neon-beta1"></script>
 <script src="assets/landmarks.js?v=0137"></script><script src="assets/day-index.js?v=092"></script><script src="assets/poi-photo-index.js"></script><script src="assets/community-objectives.js?v=0121"></script><script src="assets/game-locations.js?v=0139"></script><script>
@@ -3602,7 +3621,7 @@ async function loadVehicleGuide() {
   if (embedded) {
    records = JSON.parse(embedded.textContent);
   } else {
-   const response = await fetch('assets/vehicle-guide-data.json?v=01353');
+   const response = await fetch('assets/vehicle-guide-data.json?v=01359');
    if (!response.ok) throw Error('Catálogo no disponible');
    records = await response.json();
   }
@@ -3646,6 +3665,17 @@ function updateVehicleClasses() {
 }
 
 const vehicleSort = $('vehicleSort');
+const vehicleDockSort = $('vehicleDockSort');
+vehicleDockSort.innerHTML = vehicleSort.innerHTML;
+
+function sortVehiclesInPlace(order) {
+ const scroll = window.scrollY;
+ vehicleSort.value = order;
+ renderVehicleGuide({minimumRows:$('vehicleResults').children.length});
+ window.scrollTo({top:scroll,behavior:'instant'});
+}
+
+vehicleDockSort.onchange = () => sortVehiclesInPlace(vehicleDockSort.value);
 const vehicleMaker = $('vehicleMaker');
 const vehicleRealMaker = $('vehicleRealMaker');
 
@@ -3691,6 +3721,7 @@ function updateVehicleControls() {
   }
  }
  if (vehicleSort.selectedOptions[0]?.disabled) vehicleSort.value = 'name';
+ vehicleDockSort.innerHTML = vehicleSort.innerHTML;
 }
 
 function renderVehicleGuide({minimumRows = 0} = {}) {
@@ -3724,6 +3755,7 @@ function renderVehicleGuide({minimumRows = 0} = {}) {
   if (show) vehicleMatches.push({record,spawns});
  }
  const order = vehicleSort.value;
+ vehicleDockSort.value = order;
  const fieldOrder = vehicleFieldOrders[order];
  const orderNote = $('vehicleOrderNote');
  orderNote.hidden = !fieldOrder;
@@ -3819,13 +3851,14 @@ vehicleView.onclick = event => {
   if (vehicleSort.value === order) return;
   const ledger = $('vehicleLedgerHead');
   const column = ledger?.contains(metric) && metric.dataset.column;
-  const scroll = window.scrollY;
-  vehicleSort.value = order;
-  renderVehicleGuide({minimumRows:column ? $('vehicleResults').children.length : 0});
   if (column) {
+   sortVehiclesInPlace(order);
    ledger.querySelector('[data-column="' + column + '"]').focus({preventScroll:true});
-   window.scrollTo({top:scroll,behavior:'instant'});
-  } else vehicleSort.focus();
+  } else {
+   vehicleSort.value = order;
+   renderVehicleGuide();
+   vehicleSort.focus();
+  }
   return;
  }
  const link = event.target.closest('a[href^="#"]');
