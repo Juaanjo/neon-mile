@@ -6,7 +6,12 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<meta name="theme-color" content="#28172e">
+<meta name="theme-color" content="#14161b">
+<link rel="manifest" href="neon-mile.webmanifest">
+<link rel="apple-touch-icon" href="assets/app-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Neon Mile">
+<script src="pwa.js" defer></script>
 <meta name="description" content="Explora Leonida con el mapa interactivo de GTA 6. Encuentra coleccionables, consulta guías por zonas y registra tus visitas.">
 <link rel="canonical" href="https://juaanjo.github.io/neon-mile/">
 <script type="importmap">{"imports":{"./assets/progress-sync-engine.mjs":"./assets/progress-sync-engine.mjs?v=neon-beta1","./assets/progress-sync-ui.mjs":"./assets/progress-sync-ui.mjs?v=neon-beta1","./assets/progress-sync-turnstile.mjs":"./assets/progress-sync-turnstile.mjs?v=neon-beta1"}}</script>
@@ -1677,6 +1682,10 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
  .vehicle-result-head .vehicle-layout-picker {grid-row:1;grid-column:2}
  #vehicleFilterToggle {height:44px}
 }
+#roundOfflineTools {font-size:12px;padding:0 6px 6px}
+#roundOfflineTools p {margin:3px 0}
+#roundOfflineTools summary {cursor:pointer;padding:7px 0}
+#roundOfflineTools #pwaInstall {min-height:44px}
 </style>
 <link rel="stylesheet" href="assets/vice-beach-route.css?v=01343">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1776,6 +1785,16 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
        <label id="roundGroupControl"><input id="roundGroupZones" type="checkbox"> Agrupar por zona</label>
        <a id="roundMapLink" href="#mapa&vuelta=1" hidden>Ver en el mapa ↗</a>
        <a id="roundListBack" href="#mapa" hidden>Volver al mapa</a>
+      </div>
+      <div id="roundOfflineTools" hidden>
+       <p id="pwaStatus" class="muted" role="status"></p>
+       <button id="pwaInstall" class="btn secondary" type="button" hidden>Instalar Neon Mile</button>
+       <details id="pwaInstallHint">
+        <summary>Instalar en el móvil</summary>
+        <p>En iPhone, abre Safari, toca Compartir y elige «Añadir a pantalla de inicio». Activa «Abrir como app web».</p>
+        <p>En Android, abre el menú de Chrome y elige «Instalar» o «Añadir a pantalla de inicio».</p>
+        <p>Abre la app una vez con conexión. Si tus paradas siguen en el navegador, usa Exportar e Importar archivo en «Mi progreso» para copiarlas.</p>
+       </details>
       </div>
       <div id="quickPlaces"></div>
      </section>
@@ -2181,7 +2200,7 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
   <button class="btn secondary" value="cancel" autofocus>Cerrar</button>
  </form>
 </dialog>
-<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span>Catálogo de vehículos, ubicaciones y fotos · <a href="https://gamemapa.com/en/gta-6/tools/vehicles-catalog/" target="_blank" rel="noopener">GameMapa</a> · <a href="https://leonidapedia.wiki/vehicles/spawn-finder" target="_blank" rel="noopener">LeonidaPedia</a> · <a href="https://www.leonidapedia.wiki/map/" target="_blank" rel="noopener">Cartografía de zonas</a> · <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase (fichas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=standout-vehicle" target="_blank" rel="noopener">GTABase (vehículos singulares)</a> · <a href="https://www.gtaboss.gg/gta-6/vehicles" target="_blank" rel="noopener">GTA Boss (especificaciones)</a> · <a href="https://gtadojo.com/guides/all-vans" target="_blank" rel="noopener">GTA Dojo (furgonetas)</a> · <a href="https://www.dexerto.com/wikis/gta-6/vehicles-with-the-most-storage/" target="_blank" rel="noopener">Dexerto (maletero)</a> · <a href="https://www.rockpapershotgun.com/gta-6-vans" target="_blank" rel="noopener">Rock Paper Shotgun (furgonetas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=vehicle-spawn" target="_blank" rel="noopener">GTABase (mapa)</a> · <a href="https://gta-hub.eu/en/gta6/cars" target="_blank" rel="noopener">GTA HUB (datos técnicos)</a> · <a href="https://gtamapped.com/vehicles/values" target="_blank" rel="noopener">GTA Mapped (registro y venta)</a> · <a href="https://gtadb.gg/vehicles/" target="_blank" rel="noopener">GTADB.gg (fichas, plazas y fotos)</a> · <a href="https://www.leonidakit.com/en/vehicules/sirius.html" target="_blank" rel="noopener">LeonidaKit</a> · <a href="https://leonidamotorclub.com/gta-6/cars/reynolds-kit-car/" target="_blank" rel="noopener">Leonida Motor Club</a></span><span id="atlasVersion">Neon Mile v0.13.64</span></footer>
+<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span>Catálogo de vehículos, ubicaciones y fotos · <a href="https://gamemapa.com/en/gta-6/tools/vehicles-catalog/" target="_blank" rel="noopener">GameMapa</a> · <a href="https://leonidapedia.wiki/vehicles/spawn-finder" target="_blank" rel="noopener">LeonidaPedia</a> · <a href="https://www.leonidapedia.wiki/map/" target="_blank" rel="noopener">Cartografía de zonas</a> · <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase (fichas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=standout-vehicle" target="_blank" rel="noopener">GTABase (vehículos singulares)</a> · <a href="https://www.gtaboss.gg/gta-6/vehicles" target="_blank" rel="noopener">GTA Boss (especificaciones)</a> · <a href="https://gtadojo.com/guides/all-vans" target="_blank" rel="noopener">GTA Dojo (furgonetas)</a> · <a href="https://www.dexerto.com/wikis/gta-6/vehicles-with-the-most-storage/" target="_blank" rel="noopener">Dexerto (maletero)</a> · <a href="https://www.rockpapershotgun.com/gta-6-vans" target="_blank" rel="noopener">Rock Paper Shotgun (furgonetas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=vehicle-spawn" target="_blank" rel="noopener">GTABase (mapa)</a> · <a href="https://gta-hub.eu/en/gta6/cars" target="_blank" rel="noopener">GTA HUB (datos técnicos)</a> · <a href="https://gtamapped.com/vehicles/values" target="_blank" rel="noopener">GTA Mapped (registro y venta)</a> · <a href="https://gtadb.gg/vehicles/" target="_blank" rel="noopener">GTADB.gg (fichas, plazas y fotos)</a> · <a href="https://www.leonidakit.com/en/vehicules/sirius.html" target="_blank" rel="noopener">LeonidaKit</a> · <a href="https://leonidamotorclub.com/gta-6/cars/reynolds-kit-car/" target="_blank" rel="noopener">Leonida Motor Club</a></span><span id="atlasVersion">Neon Mile v0.13.65</span></footer>
 <script src="assets/vice-beach-route.js?v=01343"></script>
 <script src="assets/progress-sync-config.js?v=neon-beta1"></script>
 <script src="assets/landmarks.js?v=0137"></script><script src="assets/day-index.js?v=092"></script><script src="assets/poi-photo-index.js"></script><script src="assets/community-objectives.js?v=0121"></script><script src="assets/game-locations.js?v=0139"></script><script>
@@ -2890,7 +2909,7 @@ function renderPlaceIndex(shown) {
  const groups = favorites ? roundGroups() : null;
  const places = favorites ? [...groups.values()].flat() :
   byViewport ? placesInView(shown) : shown;
- $('roundListTools').hidden = !favorites;
+ $('roundListTools').hidden = $('roundOfflineTools').hidden = !favorites;
  if (favorites) {
   const count = places.filter(place => !done.has(place.id)).length;
   $('roundListStatus').textContent = places.length && !count ? 'Vuelta completada' :
@@ -5455,8 +5474,45 @@ window.addEventListener('storage', event => {
  else renderGuide({expanded:guidePosition().expanded});
 });
 
-$('exportProgress').onclick=()=>{const payload={app:'leonida-atlas',version:2,dataset:'gtadb-landmarks',completed:[...done],exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='leonida-atlas-localizaciones-progreso.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$('importProgress').onclick=()=>$('progressFile').click();$('progressFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(parsed.app!=='leonida-atlas'||parsed.dataset!=='gtadb-landmarks'||!Array.isArray(parsed.completed))throw Error('Formato incompatible');done=new Set(parsed.completed.filter(id=>byId.has(id)));save();render();$('storageStatus').textContent='Importados '+done.size+' lugares visitados.'}catch(err){$('storageStatus').textContent='Archivo incompatible: importa una copia de localizaciones v0.9.'}e.target.value=''};
+$('exportProgress').onclick = () => {
+ const payload = {
+  app:'leonida-atlas',version:3,dataset:'gtadb-landmarks',completed:[...done],
+  round:[...savedPlaces],exportedAt:new Date().toISOString()
+ };
+ const blob = new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement('a');
+ link.href = url;
+ link.download = 'leonida-atlas-localizaciones-progreso.json';
+ link.click();
+ setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+$('importProgress').onclick = () => $('progressFile').click();
+$('progressFile').onchange = async event => {
+ const input = event.target;
+ const file = input.files[0];
+ if (!file) return;
+ try {
+  const parsed = JSON.parse(await file.text());
+  if (parsed.app !== 'leonida-atlas' || parsed.dataset !== 'gtadb-landmarks' || !Array.isArray(parsed.completed)) {
+   throw Error('Formato incompatible');
+  }
+  done = new Set(parsed.completed.filter(id => byId.has(id)));
+  const before = savedPlaces.size;
+  const round = Array.isArray(parsed.round) ? parsed.round.filter(id => byId.has(id)) : [];
+  const savedProgress = save();
+  const savedRound = !round.length || saveRoundOrder(new Set([...savedPlaces,...round]));
+  render();
+  const added = savedPlaces.size - before;
+  $('storageStatus').textContent = 'Visitas importadas: ' + done.size + ' · Paradas añadidas: ' + added +
+   (savedProgress && savedRound ? '' : ' · Comprueba el almacenamiento del navegador.');
+ } catch {
+  $('storageStatus').textContent = 'Archivo incompatible. Selecciona una copia de progreso de Neon Mile.';
+ } finally {
+  input.value = '';
+ }
+};
+
 $('resetProgress').onclick=()=>{if(confirm(progressSync?.active() ? '¿Desmarcar todas las visitas de este progreso online en todos los dispositivos?' : '¿Reiniciar el progreso de localizaciones?')){done.clear();save();render()}};
 // Gestures: pointer events, pinch around gesture midpoint, double tap, mouse wheel.
 // GTADB map artwork import: kept separately from our marker/progress layer.
@@ -5498,9 +5554,20 @@ function updateTiles() {
 
 function updateLayerStyle() {
  raster.dataset.layer = mapLayer;
- $('mapStatus').textContent = mapLayer === 'day' ? 'Mapa diurno' : mapLayer === 'night' ? 'Mapa nocturno' : 'YANIS v18';
+ $('mapStatus').textContent = !navigator.onLine ? 'Mapa general sin conexión' :
+  mapLayer === 'day' ? 'Mapa diurno' : mapLayer === 'night' ? 'Mapa nocturno' : 'YANIS v18';
  updateTiles();
 }
+
+window.addEventListener('offline',updateLayerStyle);
+window.addEventListener('online',() => {
+ for (const [key,tile] of visibleTiles) {
+  if (tile.ready) continue;
+  tile.image.remove();
+  visibleTiles.delete(key);
+ }
+ updateLayerStyle();
+});
 
 layerSelect.addEventListener('change', () => {
  mapLayer = layerSelect.value;
@@ -5525,7 +5592,7 @@ function positionTile(tile, tileSize, round) {
 function paintTiles() {
  const {w, h, unit} = bounds();
  if (!w || !h) return;
- const zoom = Math.min(mapLayer === 'day' ? 6 : 5, Math.floor(Math.log2(Math.max(1, scale))));
+ const zoom = navigator.onLine ? Math.min(mapLayer === 'day' ? 6 : 5, Math.floor(Math.log2(Math.max(1, scale)))) : 0;
  const index = (mapLayer === 'day' ? dayIndex : tileIndex)[zoom];
  if (!index) return;
  const prefix = mapLayer === 'day' ? 'day' : 'tiles';
