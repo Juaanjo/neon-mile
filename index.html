@@ -1805,29 +1805,6 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
     </aside>
     </div>
     <div class="map-status"><span id="mapStatus"></span><span id="visibleCount" role="status"></span></div>
-<dialog id="vehicleExperienceDialog" class="vehicle-experience-dialog" aria-labelledby="vehicleExperienceTitle">
- <header>
-  <h2 id="vehicleExperienceTitle"></h2>
-  <form method="dialog"><button class="btn secondary" type="submit">Cerrar</button></form>
- </header>
- <section id="vehicleFavoritesPanel" hidden>
-  <form id="vehicleFavoriteForm">
-   <label>Nombre de la búsqueda<input id="vehicleFavoriteName" required maxlength="60" placeholder="Ej. Furgonetas con 10 huecos"></label>
-   <button class="btn" type="submit">Guardar búsqueda actual</button>
-  </form>
-  <ul id="vehicleFavoriteList"></ul>
- </section>
- <section id="vehicleCollectionsPanel" hidden>
-  <label>Serie<select id="vehicleCollectionSeries"></select></label>
-  <p id="vehicleCollectionProgress" role="status"></p>
-  <ul id="vehicleCollectionList"></ul>
- </section>
- <section id="vehicleLocationPanel" hidden>
-  <p id="vehicleLocationDescription"></p>
-  <ul id="vehicleLocationList"></ul>
- </section>
- <p id="vehicleExperienceStatus" role="status"></p>
-</dialog>
 <dialog id="nearbyDialog" aria-labelledby="nearbyTitle">
  <h2 id="nearbyTitle">Puntos juntos</h2>
  <p class="muted" id="nearbySummary"></p>
@@ -2140,6 +2117,29 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
   </div>
  </section>
 </main>
+<dialog id="vehicleExperienceDialog" class="vehicle-experience-dialog" aria-labelledby="vehicleExperienceTitle">
+ <header>
+  <h2 id="vehicleExperienceTitle"></h2>
+  <form method="dialog"><button class="btn secondary" type="submit">Cerrar</button></form>
+ </header>
+ <section id="vehicleFavoritesPanel" hidden>
+  <form id="vehicleFavoriteForm">
+   <label>Nombre de la búsqueda<input id="vehicleFavoriteName" required maxlength="60" placeholder="Ej. Furgonetas con 10 huecos"></label>
+   <button class="btn" type="submit">Guardar búsqueda actual</button>
+  </form>
+  <ul id="vehicleFavoriteList"></ul>
+ </section>
+ <section id="vehicleCollectionsPanel" hidden>
+  <label>Serie<select id="vehicleCollectionSeries"></select></label>
+  <p id="vehicleCollectionProgress" role="status"></p>
+  <ul id="vehicleCollectionList"></ul>
+ </section>
+ <section id="vehicleLocationPanel" hidden>
+  <p id="vehicleLocationDescription"></p>
+  <ul id="vehicleLocationList"></ul>
+ </section>
+ <p id="vehicleExperienceStatus" role="status"></p>
+</dialog>
 <dialog id="feedbackDialog" aria-labelledby="feedbackTitle" aria-describedby="feedbackIntro">
  <h2 id="feedbackTitle">Buzón de Neon Mile</h2>
  <p id="feedbackIntro" class="muted" tabindex="-1">Envía una sugerencia o avisa de un problema. El mensaje es privado y puedes enviarlo sin cuenta.</p>
