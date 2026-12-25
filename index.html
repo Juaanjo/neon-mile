@@ -1246,6 +1246,103 @@ body:not(.map-page) #vehicleView .vehicle-filters {grid-template-columns:repeat(
 [data-vehicle-round-status]:empty {display:none}
 
 .vehicle-series {margin:0;font-size:13px}
+.vehicle-experience-actions {
+ display:flex;flex-wrap:wrap;gap:4px 14px;padding-block:4px 9px;min-width:0;
+}
+#vehicleView .vehicle-experience-actions {grid-column:1/-1}
+.vehicle-experience-actions [hidden],#vehicleResultMarkers [hidden] {display:none}
+.vehicle-experience-actions :is(a,button), #vehicleResultMapBack {
+ display:inline-flex;align-items:center;min-height:44px;color:var(--field-text,#f4eee8);
+ font:inherit;text-underline-offset:4px;
+}
+.vehicle-experience-actions button {background:none;border:0;padding:0;cursor:pointer}
+.vehicle-experience-actions button:hover,.vehicle-experience-actions a:hover {color:var(--field-orange,#fdb584)}
+#vehicleResultsMapLink {font-weight:650;text-decoration:underline;text-decoration-color:var(--field-orange,#fdb584)}
+#mapColumn[data-vehicle-results] #mapConsole > :not(#vehicleResultMapPanel) {display:none}
+#vehicleResultMapPanel {padding:8px 10px 10px}
+#vehicleResultMapPanel[hidden],#vehicleResultMarkers[hidden] {display:none}
+#vehicleResultMapPanel p {margin:0 0 6px;font-size:12px}
+#vehicleResultMapBack {min-height:40px;font-size:14px}
+.vehicle-map-legend {display:flex;flex-wrap:wrap;gap:2px 6px}
+.vehicle-map-legend[hidden] {display:none}
+.vehicle-map-legend button {
+ display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 6px;
+ color:inherit;background:var(--field-paper,#15171e);border:1px solid var(--field-control,#56565d);
+ border-radius:4px;font:inherit;font-size:12px;cursor:pointer;
+}
+.vehicle-map-legend button[aria-pressed=false] {opacity:.55}
+.vehicle-map-legend button:disabled {display:none}
+[data-location-kind="fixed"] {--location-color:#ffb786}
+[data-location-kind="frequent"] {--location-color:#7fddca;--location-radius:50%;--location-line:dashed}
+[data-location-kind="reported"] {--location-color:#e4e6f4;--location-radius:50%}
+[data-location-kind="approximate"] {--location-color:#bac3de;--location-line:dotted}
+.vehicle-map-legend span,#vehicleResultMarkers button::before {
+ content:"";display:block;width:11px;height:11px;box-sizing:border-box;
+ border:2px var(--location-line,solid) var(--location-color);border-radius:var(--location-radius,2px);
+}
+.vehicle-map-legend [data-location-kind="fixed"] span,#vehicleResultMarkers [data-location-kind="fixed"]::before {
+ transform:rotate(45deg);background:var(--location-color);
+}
+.vehicle-map-legend [data-location-kind="reported"] span,#vehicleResultMarkers [data-location-kind="reported"]::before {
+ background:var(--location-color);
+}
+#vehicleResultMarkers {position:absolute;inset:0;pointer-events:none;z-index:3}
+#vehicleResultMarkers button {
+ position:absolute;transform:translate(-50%,-50%);pointer-events:auto;
+ display:flex;justify-content:center;align-items:center;gap:4px;min-width:36px;height:36px;padding:4px;
+ background:#10141beb;color:#f5eee7;border:1px solid #525866;border-radius:4px;
+ font:600 11px/1 var(--mono,monospace);cursor:pointer;
+}
+#vehicleResultMarkers button[data-location-kind="frequent"] {z-index:0;border-color:var(--location-color);border-style:dashed;border-radius:50%}
+#vehicleResultMarkers button[data-location-kind="approximate"] {z-index:1}
+#vehicleResultMarkers button[data-location-kind="reported"] {z-index:2}
+#vehicleResultMarkers button[data-location-kind="fixed"] {z-index:3}
+#vehicleResultMarkers button:focus-visible {z-index:4;outline:2px solid #fff;outline-offset:2px}
+.vehicle-experience-dialog {
+ width:min(620px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;
+ color:var(--field-text,#f4eee8);background:var(--field-paper,#15171e);
+ border:1px solid var(--field-control,#56565d);border-radius:5px;padding:16px;
+}
+.vehicle-experience-dialog::backdrop {background:#08090bc9}
+.vehicle-experience-dialog header {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.vehicle-experience-dialog h2 {margin:0;font-size:clamp(18px,4vw,25px)}
+.vehicle-experience-dialog ul {list-style:none;padding:0;margin:10px 0 0}
+.vehicle-experience-dialog li {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 12px;padding:6px 0;border-top:1px solid var(--field-line,#34373d)}
+.vehicle-experience-dialog small {display:block;color:var(--field-muted,#beb6af)}
+.vehicle-experience-dialog li :is(button,a,label) {min-height:44px;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px}
+.vehicle-experience-dialog li button,.round-stop-actions button {
+ background:none;color:inherit;border:1px solid var(--field-control,#56565d);border-radius:4px;cursor:pointer;
+}
+.vehicle-experience-dialog li a {color:inherit;text-underline-offset:3px}
+.vehicle-data-actions {display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+.vehicle-experience-dialog input:not([type=checkbox]),.vehicle-experience-dialog select {
+ display:block;width:100%;margin-top:4px;min-height:44px;font:inherit;color:inherit;
+ background:var(--field-paper,#15171e);border:1px solid var(--field-control,#56565d);border-radius:4px;padding:6px;
+}
+#vehicleFavoriteForm {display:flex;align-items:end;flex-wrap:wrap;gap:8px}
+#vehicleFavoriteForm label {flex:1 1 190px}
+#vehicleFavoriteForm button {min-height:44px}
+#vehicleExperienceStatus:empty {display:none}
+#roundListTools {flex-wrap:wrap}
+#roundListTools :is(label,button,a) {min-height:40px;align-items:center}
+#roundListTools :is(label,button,a):not([hidden]) {display:inline-flex}
+.round-group-title {font:600 13px/1.3 var(--field-body,system-ui);padding-top:8px;margin:6px 0 2px}
+.round-stop {padding-bottom:5px;border-bottom:1px solid var(--field-line,#34373d)}
+.round-stop-actions {display:flex;gap:5px;padding-inline:6px;justify-content:flex-end}
+.round-stop-actions button {min-width:40px;min-height:40px;padding:0 7px;font:inherit;font-size:12px}
+.round-stop-actions button:disabled {opacity:.35;cursor:default}
+.round-stop-actions button[aria-pressed=true] {border-color:var(--field-orange,#fdb584)}
+@media(max-width:720px) {
+ .vehicle-experience-actions {gap:0 11px;padding-block:2px 4px;font-size:13px}
+ #mapColumn[data-vehicle-results] #mapConsole {max-width:calc(100% - 58px);width:max-content}
+ #mapColumn[data-round-list] #mapConsole:has(#placeIndex:not([hidden])) {
+  max-height:calc(100% - 24px);width:calc(100% - 16px);
+ }
+ #mapColumn[data-round-list] #mapConsole:has(#placeIndex:not([hidden])) > :not(#placeIndex) {display:none}
+ #mapColumn[data-round-list] #mapConsole #placeIndex {max-height:calc(100dvh - var(--map-header) - var(--bottom-dock) - 24px)}
+ .vehicle-experience-dialog {padding:12px}
+ #vehicleResultMarkers button {min-width:44px;height:44px}
+}
 :root {
  --neon-night:#15151b;
  --neon-night-raised:#1e1f28;
@@ -1643,6 +1740,17 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
       <button id="openPlaces" type="button" aria-controls="placeIndex" aria-expanded="false">Lugares</button>
       <button id="openSaved" type="button" aria-controls="placeIndex" aria-expanded="false" aria-label="Mi próxima vuelta">Mi vuelta</button>
      </div>
+     <section id="vehicleResultMapPanel" aria-label="Resultados de vehículos" hidden>
+      <a id="vehicleResultMapBack" href="#vehiculos">Volver a Vehículos</a>
+      <p id="vehicleResultMapStatus" role="status"></p>
+      <button id="vehicleResultMapRetry" type="button" hidden>Reintentar</button>
+      <div id="vehicleResultLegend" class="vehicle-map-legend" hidden role="group" aria-label="Mostrar ubicaciones">
+       <button data-location-kind="fixed" type="button" aria-pressed="true"><span aria-hidden="true"></span>Punto fijo</button>
+       <button data-location-kind="frequent" type="button" aria-pressed="true"><span aria-hidden="true"></span>Zona frecuente</button>
+       <button data-location-kind="reported" type="button" aria-pressed="true"><span aria-hidden="true"></span>Punto reportado</button>
+       <button data-location-kind="approximate" type="button" aria-pressed="true"><span aria-hidden="true"></span>Zona orientativa</button>
+      </div>
+     </section>
      <div id="roundMapBar" class="round-map-bar" hidden>
       <strong id="roundMapTitle">Solo mi vuelta</strong>
       <a id="roundExit" href="#mapa&vuelta=lista">Salir de esta vista</a>
@@ -1664,7 +1772,10 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
       </div>
       <div id="roundListTools" class="round-list-tools" hidden>
        <span id="roundListStatus" role="status"></span>
+       <button id="roundNextPending" type="button" hidden>Abrir siguiente</button>
+       <label id="roundGroupControl"><input id="roundGroupZones" type="checkbox"> Agrupar por zona</label>
        <a id="roundMapLink" href="#mapa&vuelta=1" hidden>Ver en el mapa ↗</a>
+       <a id="roundListBack" href="#mapa" hidden>Volver al mapa</a>
       </div>
       <div id="quickPlaces"></div>
      </section>
@@ -1675,6 +1786,7 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
       <svg id="map" viewBox="0 0 1024 1024" aria-hidden="true"><image id="gtadbLayer" x="0" y="0" width="1024" height="1024"/><g id="pins"></g></svg>
       <div id="realMarkers" aria-label="Marcadores de lugares"></div>
       <div id="vehicleMapArea" class="vehicle-map-area" role="status" hidden></div>
+      <div id="vehicleResultMarkers" aria-label="Ubicaciones de los vehículos filtrados" hidden></div>
       <div class="zoom" role="group" aria-label="Controles del mapa">
        <button id="zoomIn" type="button" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10m-5-5v10"/></svg></button>
        <button id="zoomOut" type="button" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10"/></svg></button>
@@ -1693,6 +1805,29 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
     </aside>
     </div>
     <div class="map-status"><span id="mapStatus"></span><span id="visibleCount" role="status"></span></div>
+<dialog id="vehicleExperienceDialog" class="vehicle-experience-dialog" aria-labelledby="vehicleExperienceTitle">
+ <header>
+  <h2 id="vehicleExperienceTitle"></h2>
+  <form method="dialog"><button class="btn secondary" type="submit">Cerrar</button></form>
+ </header>
+ <section id="vehicleFavoritesPanel" hidden>
+  <form id="vehicleFavoriteForm">
+   <label>Nombre de la búsqueda<input id="vehicleFavoriteName" required maxlength="60" placeholder="Ej. Furgonetas con 10 huecos"></label>
+   <button class="btn" type="submit">Guardar búsqueda actual</button>
+  </form>
+  <ul id="vehicleFavoriteList"></ul>
+ </section>
+ <section id="vehicleCollectionsPanel" hidden>
+  <label>Serie<select id="vehicleCollectionSeries"></select></label>
+  <p id="vehicleCollectionProgress" role="status"></p>
+  <ul id="vehicleCollectionList"></ul>
+ </section>
+ <section id="vehicleLocationPanel" hidden>
+  <p id="vehicleLocationDescription"></p>
+  <ul id="vehicleLocationList"></ul>
+ </section>
+ <p id="vehicleExperienceStatus" role="status"></p>
+</dialog>
 <dialog id="nearbyDialog" aria-labelledby="nearbyTitle">
  <h2 id="nearbyTitle">Puntos juntos</h2>
  <p class="muted" id="nearbySummary"></p>
@@ -1863,6 +1998,11 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
      </div>
      </div>
      <div class="vehicle-results-tools"><button type="button" id="vehicleReset" hidden>Limpiar filtros</button><p id="vehicleOrderNote" class="muted" hidden></p></div>
+    </div>
+    <div class="vehicle-experience-actions" role="group" aria-label="Acciones del catálogo">
+     <a id="vehicleResultsMapLink" href="#mapa" hidden>Ver resultados en el mapa</a>
+     <button id="vehicleFavoritesButton" type="button" aria-haspopup="dialog">Búsquedas favoritas</button>
+     <button id="vehicleCollectionsButton" type="button" aria-haspopup="dialog">Colecciones</button>
     </div>
     <div id="vehicleLedgerHead" class="vehicle-ledger-head"></div>
     <ul class="vehicle-list" id="vehicleResults"></ul>
@@ -2041,7 +2181,7 @@ body #vehicleCompareTable thead th {color:var(--field-text);font-weight:600}
   <button class="btn secondary" value="cancel" autofocus>Cerrar</button>
  </form>
 </dialog>
-<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span>Catálogo de vehículos, ubicaciones y fotos · <a href="https://gamemapa.com/en/gta-6/tools/vehicles-catalog/" target="_blank" rel="noopener">GameMapa</a> · <a href="https://leonidapedia.wiki/vehicles/spawn-finder" target="_blank" rel="noopener">LeonidaPedia</a> · <a href="https://www.leonidapedia.wiki/map/" target="_blank" rel="noopener">Cartografía de zonas</a> · <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase (fichas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=standout-vehicle" target="_blank" rel="noopener">GTABase (vehículos singulares)</a> · <a href="https://www.gtaboss.gg/gta-6/vehicles" target="_blank" rel="noopener">GTA Boss (especificaciones)</a> · <a href="https://gtadojo.com/guides/all-vans" target="_blank" rel="noopener">GTA Dojo (furgonetas)</a> · <a href="https://www.dexerto.com/wikis/gta-6/vehicles-with-the-most-storage/" target="_blank" rel="noopener">Dexerto (maletero)</a> · <a href="https://www.rockpapershotgun.com/gta-6-vans" target="_blank" rel="noopener">Rock Paper Shotgun (furgonetas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=vehicle-spawn" target="_blank" rel="noopener">GTABase (mapa)</a> · <a href="https://gta-hub.eu/en/gta6/cars" target="_blank" rel="noopener">GTA HUB (datos técnicos)</a> · <a href="https://gtamapped.com/vehicles/values" target="_blank" rel="noopener">GTA Mapped (registro y venta)</a> · <a href="https://gtadb.gg/vehicles/" target="_blank" rel="noopener">GTADB.gg (fichas, plazas y fotos)</a> · <a href="https://www.leonidakit.com/en/vehicules/sirius.html" target="_blank" rel="noopener">LeonidaKit</a> · <a href="https://leonidamotorclub.com/gta-6/cars/reynolds-kit-car/" target="_blank" rel="noopener">Leonida Motor Club</a></span><span id="atlasVersion">Neon Mile v0.13.63</span></footer>
+<footer class="wrap"><span>Cartografía, lugares y fotos de <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB y sus colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Fotos redimensionadas · Objetivos y capturas de <a href="https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, CC BY 4.0 · Cajas y paquetes contrastados con la <a href="https://github.com/fbritoferreira/gta6/tree/7b56ff30c9e03cff854d1859d23334f6ce675671" target="_blank" rel="noopener">edición de diciembre de Open GTA 6 Map</a>, CC BY 4.0, con etiquetas adaptadas · Gracias a quienes aportan capturas · Posiciones del juego de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap (Jean Ropke)</a> vía <a href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a> · Apariciones de vehículos cotejadas con la capa de <a href="https://savegarage.dev/map" target="_blank" rel="noopener">Save Garage</a></span><span>Catálogo de vehículos, ubicaciones y fotos · <a href="https://gamemapa.com/en/gta-6/tools/vehicles-catalog/" target="_blank" rel="noopener">GameMapa</a> · <a href="https://leonidapedia.wiki/vehicles/spawn-finder" target="_blank" rel="noopener">LeonidaPedia</a> · <a href="https://www.leonidapedia.wiki/map/" target="_blank" rel="noopener">Cartografía de zonas</a> · <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase (fichas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=standout-vehicle" target="_blank" rel="noopener">GTABase (vehículos singulares)</a> · <a href="https://www.gtaboss.gg/gta-6/vehicles" target="_blank" rel="noopener">GTA Boss (especificaciones)</a> · <a href="https://gtadojo.com/guides/all-vans" target="_blank" rel="noopener">GTA Dojo (furgonetas)</a> · <a href="https://www.dexerto.com/wikis/gta-6/vehicles-with-the-most-storage/" target="_blank" rel="noopener">Dexerto (maletero)</a> · <a href="https://www.rockpapershotgun.com/gta-6-vans" target="_blank" rel="noopener">Rock Paper Shotgun (furgonetas)</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=vehicle-spawn" target="_blank" rel="noopener">GTABase (mapa)</a> · <a href="https://gta-hub.eu/en/gta6/cars" target="_blank" rel="noopener">GTA HUB (datos técnicos)</a> · <a href="https://gtamapped.com/vehicles/values" target="_blank" rel="noopener">GTA Mapped (registro y venta)</a> · <a href="https://gtadb.gg/vehicles/" target="_blank" rel="noopener">GTADB.gg (fichas, plazas y fotos)</a> · <a href="https://www.leonidakit.com/en/vehicules/sirius.html" target="_blank" rel="noopener">LeonidaKit</a> · <a href="https://leonidamotorclub.com/gta-6/cars/reynolds-kit-car/" target="_blank" rel="noopener">Leonida Motor Club</a></span><span id="atlasVersion">Neon Mile v0.13.64</span></footer>
 <script src="assets/vice-beach-route.js?v=01343"></script>
 <script src="assets/progress-sync-config.js?v=neon-beta1"></script>
 <script src="assets/landmarks.js?v=0137"></script><script src="assets/day-index.js?v=092"></script><script src="assets/poi-photo-index.js"></script><script src="assets/community-objectives.js?v=0121"></script><script src="assets/game-locations.js?v=0139"></script><script>
@@ -2243,14 +2383,44 @@ function toggleSavedPlace(id) {
  const added = !nextSaved.has(id);
  if (added) nextSaved.add(id);
  else nextSaved.delete(id);
- let persisted = true;
- try {localStorage.setItem(savedKey, JSON.stringify([...nextSaved]));} catch {persisted = false;}
+ return {added,persisted:saveRoundOrder(nextSaved)};
+}
+
+function saveRoundOrder(nextSaved) {
  savedPlaces = nextSaved;
- return {added,persisted};
+ try {localStorage.setItem(savedKey, JSON.stringify([...savedPlaces])); return true;}
+ catch {return false;}
 }
 
 const roundPlaces = () => [...savedPlaces].map(id => byId.get(id));
 const roundPending = () => roundPlaces().filter(place => !done.has(place.id)).length;
+const roundGroupZones = $('roundGroupZones');
+try {roundGroupZones.checked = localStorage.getItem('neon-mile-round-group') === '1';} catch {}
+function roundZoneName(place) {
+ const names = place.area.split(',').map(part => part.trim()).filter(name => name && name !== 'Leonida')
+  .map(name => zoneAliases[name.toLowerCase()] || name);
+ return zones.get(guideZoneOf(place))?.name || names.find(name => districtNames.has(name)) ||
+  names.at(-1) || 'Sin zona registrada';
+}
+
+function roundGroups() {
+ const groups = new Map();
+ for (const place of roundPlaces()) {
+  const name = roundGroupZones.checked ? roundZoneName(place) : '';
+  if (!groups.has(name)) groups.set(name,[]);
+  groups.get(name).push(place);
+ }
+ return groups;
+}
+
+roundGroupZones.onchange = () => {
+ try {localStorage.setItem('neon-mile-round-group',roundGroupZones.checked ? '1' : '0');} catch {}
+ renderPlaceIndex(matchingPlaces());
+};
+$('roundNextPending').onclick = () => {
+ const next = [...roundGroups().values()].flat().find(place => !done.has(place.id));
+ if (next) openRoute(placeRoute(next,'') + '&vuelta=1');
+};
 const defaultGuide = 'key-lento';
 const featuredGuides = new Map([
  ['key-lento', {
@@ -2555,7 +2725,7 @@ function readRoute() {
  const requestedCategories = routeCategories.filter(category => Object.hasOwn(labels, category));
  const wasScoped = activeZone;
  const previousKind = pendingKind;
- const wasRound = roundMap;
+ const wasRound = roundMap || $('mapColumn').hasAttribute('data-round-list');
  const wasDetail = Boolean(focusedLandmark);
  const requestedZone = route.get('zona');
  const zone = zones.get(requestedZone);
@@ -2564,10 +2734,13 @@ function readRoute() {
  const isVehicleRoute = route.has('vehiculos') || (guides.has(requestedGuide) && route.get('coches') === '1');
  const tab = isVehicleRoute ? 'vehicle' : guides.has(requestedGuide) ? 'guide' : route.has('progreso') ? 'progress' : 'map';
  if (isVehicleRoute && guides.has(requestedGuide)) activeGuide = requestedGuide;
+ const wasVehicleResultMap = Boolean(vehicleResultRoute);
+ setVehicleResultRoute(tab === 'map' ? route.get('mapa-vehiculos') : null);
  activeVehicleArea = tab === 'map' && !landmark ? vehicleAreas.get(route.get('area-vehiculo')) : null;
  if (tab === 'guide') activeGuide = requestedGuide;
  roundMap = tab === 'map' && route.get('vuelta') === '1';
  const roundList = tab === 'map' && route.get('vuelta') === 'lista';
+ $('mapColumn').toggleAttribute('data-round-list',roundList);
  if (roundMap || roundList) activeZone = '';
  if (roundMap || roundList) setExplorer(roundList ? 'saved' : undefined);
  else if (wasRound) setExplorer(undefined);
@@ -2584,11 +2757,19 @@ function readRoute() {
  pendingKind = pendingMode && (requestedKind === 'objetivos' || requestedKind === 'lugares') ? requestedKind : '';
  const previous = history.state?.atlasRoute === location.hash ? history.state : null;
  show(tab);
+ if (vehicleResultRoute) {
+  setMobileFilters(false);
+  setDrawer(null);
+  window.scrollTo(0,0);
+  $('mapbox').focus({preventScroll:true});
+  loadVehicleResultMap(vehicleResultRoute);
+ }
  if (tab === 'vehicle') {
   const hash = location.hash;
   loadVehicleGuide().then(() => {
    if (location.hash !== hash || !vehicleCatalog) return;
    restoreVehicleRoute(route, previous?.vehicleRows);
+   if (openVehicleFromRoute(route.get('ficha'))) return;
    if (previous?.vehicleScroll == null) $('garageTitle').focus({preventScroll:true});
    window.scrollTo(0, previous?.vehicleScroll ?? 0);
    if (route.get('ver') === 'comparar' && vehicleCompareSlugs.size >= 2) openVehicleComparison();
@@ -2602,7 +2783,7 @@ function readRoute() {
   restoreGuide(previous?.guidePosition);
   return;
  }
- if (home || roundMap || roundList || wasRound || wasScoped !== activeZone || previousKind !== pendingKind || landmark || activeVehicleArea || routeCategories.length) {
+ if (home || roundMap || roundList || wasRound || wasScoped !== activeZone || previousKind !== pendingKind || landmark || activeVehicleArea || wasVehicleResultMap || vehicleResultRoute || routeCategories.length) {
   term = '';
   search.value = '';
   results.replaceChildren();
@@ -2640,7 +2821,7 @@ function readRoute() {
    window.scrollTo(0,0);
    $('mapbox').focus({preventScroll:true});
   }
-  if (home || activeVehicleArea || !lastViewport || wasScoped !== activeZone || activeZone || roundMap || wasRound || roundList || wasDetail) resetOverview();
+  if (home || activeVehicleArea || wasVehicleResultMap || vehicleResultRoute || !lastViewport || wasScoped !== activeZone || activeZone || roundMap || wasRound || roundList || wasDetail) resetOverview();
   else {resizeMap(); apply(false);}
  }
  render();
@@ -2706,13 +2887,17 @@ function renderPlaceIndex(shown) {
  const favorites = explorerMode === 'saved';
  const filtered = categoriesHidden || categories.size > 0;
  const byViewport = !favorites && !filtered && !term && !activeZone;
- const places = favorites ? roundPlaces().sort((a,b) => Number(done.has(a.id)) - Number(done.has(b.id))) :
+ const groups = favorites ? roundGroups() : null;
+ const places = favorites ? [...groups.values()].flat() :
   byViewport ? placesInView(shown) : shown;
  $('roundListTools').hidden = !favorites;
  if (favorites) {
   const count = places.filter(place => !done.has(place.id)).length;
   $('roundListStatus').textContent = places.length && !count ? 'Vuelta completada' :
    count + (count === 1 ? ' pendiente' : ' pendientes');
+  $('roundNextPending').hidden = !count;
+  $('roundGroupControl').hidden = !places.length;
+  $('roundListBack').hidden = !$('mapColumn').hasAttribute('data-round-list');
   const mapLink = $('roundMapLink');
   mapLink.hidden = !places.some(projectLandmark);
   mapLink.href = roundRoute;
@@ -2741,12 +2926,26 @@ function renderPlaceIndex(shown) {
   const area = areaOf(place);
   const status = done.has(place.id) ? 'Visitado' : 'Pendiente';
   const mapNote = !projectLandmark(place) ? '<small>Sin posición en el mapa</small>' : '';
-  return '<button type="button" class="index-link' + (favorites ? ' round-row' : '') + '" data-id="' + safe(place.id) +
+  const link = '<button type="button" class="index-link' + (favorites ? ' round-row' : '') + '" data-id="' + safe(place.id) +
    '" aria-current="' + (selected === place.id) + '">' + categoryIcon(place.cat) + '<span>' + safe(place.name) +
    (place.unnamed ? '<small>Sin nombre · ' + safe(place.id) + '</small>'
     : area ? '<small>' + safe(area) + '</small>' : '') +
    mapNote + '</span><span class="index-arrow"><span aria-hidden="true">' + (done.has(place.id) ? '✓' : '↗') +
    '</span>' + (favorites ? '<span class="sr-only">' + status + '</span>' : '') + '</span></button>';
+  if (!favorites) return link;
+  const groupName = roundGroupZones.checked ? roundZoneName(place) : '';
+  const group = groups.get(groupName);
+  const position = group.indexOf(place);
+  const control = (move,label,disabled) => '<button type="button" data-round-action="' + move +
+   '" aria-label="' + label + ' ' + safe(place.name) + '" title="' + label + '"' +
+   (disabled ? ' disabled' : '') + '>' + (move === 'up' ? '↑' : '↓') + '</button>';
+  return (groupName && position === 0 ? '<h3 class="round-group-title">' + safe(groupName) + '</h3>' : '') +
+   '<div class="round-stop" data-round-id="' + safe(place.id) + '">' + link +
+   '<div class="round-stop-actions">' + control('up','Subir',position === 0) +
+   control('down','Bajar',position === group.length - 1) +
+   '<button type="button" data-round-action="visit" aria-pressed="' + done.has(place.id) +
+   '" aria-label="' + (done.has(place.id) ? 'Marcar pendiente ' : 'Marcar visitado ') + safe(place.name) + '">' +
+   (done.has(place.id) ? 'Visitado' : 'Marcar') + '</button></div></div>';
  }).join('') : '<p class="index-empty">' + (favorites ? 'Abre una ficha del mapa o de una guía y pulsa «Añadir a mi vuelta».' : 'No hay lugares para estos filtros.') + '</p>';
  if (entries.length < places.length) {
   quickPlaces.insertAdjacentHTML('beforeend', byViewport
@@ -2772,6 +2971,30 @@ function placesInView(places) {
 }
 
 quickPlaces.onclick = event => {
+ const action = event.target.closest('button[data-round-action]');
+ if (action) {
+  const place = byId.get(action.closest('[data-round-id]').dataset.roundId);
+  if (!savedPlaces.has(place.id)) return;
+  const move = action.dataset.roundAction;
+  let persisted = true;
+  if (move === 'visit') {
+   setVisit(place.id,!done.has(place.id));
+  } else {
+   const group = roundGroups().get(roundGroupZones.checked ? roundZoneName(place) : '');
+   const other = group[group.indexOf(place) + (move === 'up' ? -1 : 1)];
+   if (!other) return;
+   const ids = [...savedPlaces];
+   const current = ids.indexOf(place.id), target = ids.indexOf(other.id);
+   [ids[current],ids[target]] = [ids[target],ids[current]];
+   persisted = saveRoundOrder(new Set(ids));
+  }
+  render();
+  if (!persisted) $('roundListStatus').textContent += ' · Orden guardado para esta sesión';
+  const updated = [...quickPlaces.querySelectorAll('[data-round-id]')].find(row => row.dataset.roundId === place.id);
+  (updated?.querySelector('[data-round-action="' + move + '"]:not(:disabled)') ||
+   updated?.querySelector('[data-id]'))?.focus({preventScroll:true});
+  return;
+ }
  if (event.target.closest('#morePlaces')) {
   const firstNew = placeListLimit;
   placeListLimit += 100;
@@ -2786,7 +3009,7 @@ quickPlaces.onclick = event => {
  else selectLandmark(place);
 };
 
-for (const id of ['roundMapLink','roundExit','progressRoundLink']) $(id).onclick = event => {
+for (const id of ['roundMapLink','roundListBack','roundExit','progressRoundLink']) $(id).onclick = event => {
  if (!plainLinkClick(event)) return;
  event.preventDefault();
  openRoute(event.currentTarget.hash);
@@ -3124,21 +3347,9 @@ function nextGuidePending(place, zone, candidates = guides.get(zone)?.places) {
 }
 
 function roundStopAfter(place) {
- const origin = projectLandmark(place);
- let best = null, fallback = null, distance = Infinity;
- for (const candidate of roundPlaces()) {
-  if (candidate.id === place.id || done.has(candidate.id)) continue;
-  fallback ??= candidate;
-  const point = projectLandmark(candidate);
-  if (!origin || !point) continue;
-  const candidateDistance = (origin.u - point.u) ** 2 + (origin.v - point.v) ** 2;
-  if (candidateDistance < distance) {
-   best = candidate;
-   distance = candidateDistance;
-  }
- }
- // Without coordinates, continue in the user's list order instead of guessing proximity.
- return best || fallback;
+ const ordered = [...roundGroups().values()].flat();
+ const index = ordered.indexOf(place);
+ return [...ordered.slice(index + 1),...ordered.slice(0,index)].find(candidate => !done.has(candidate.id));
 }
 
 function renderApproximateArea(place) {
@@ -3814,11 +4025,12 @@ function vehicleRouteHash(openCompare = false) {
 
 function rememberVehicleRoute() {
  vehicleCatalogueHash = vehicleRouteHash();
+ $('vehicleResultsMapLink').href = vehicleResultMapHash();
  if ($('vehicleView').classList.contains('hidden') || location.hash === vehicleCatalogueHash) return;
  history.replaceState({...history.state,atlasRoute:vehicleCatalogueHash},'',vehicleCatalogueHash);
 }
 
-function restoreVehicleRoute(route, minimumRows = 0) {
+function restoreVehicleRoute(route, minimumRows = 0, renderResults = true) {
  const type = route.get('tipo') || '';
  const kinds = [...$('vehicleKinds').querySelectorAll('button')];
  vehicleType = kinds.some(button => button.value === type) ? type : '';
@@ -3833,6 +4045,7 @@ function restoreVehicleRoute(route, minimumRows = 0) {
   else input.value = [...input.options].some(option => option.value === value && !option.disabled)
    ? value : input.options[0].value;
  }
+ if (!renderResults) return;
  vehicleCompareSlugs.clear();
  for (const slug of route.getAll('comparar')) {
   if (vehicleCatalogBySlug.has(slug)) vehicleCompareSlugs.add(slug);
@@ -3863,8 +4076,7 @@ function vehicleControlsChanged() {
  rememberVehicleRoute();
 }
 
-function renderVehicleGuide({minimumRows = 0} = {}) {
- if (!vehicleCatalog) return;
+function collectVehicleMatches() {
  const query = normalizeSearch($('vehicleSearch').value.trim()).split(/\s+/).filter(Boolean);
  const category = $('vehicleClass').value;
  const standout = vehicleStandout.value;
@@ -3876,7 +4088,7 @@ function renderVehicleGuide({minimumRows = 0} = {}) {
  const scope = $('vehicleScope').value;
  const zone = zones.get(activeGuide);
  scopeZoneOption.textContent = 'En ' + zone.name;
- vehicleMatches = [];
+ const matches = [];
  for (const record of vehicleCatalog) {
   if (!isVehicleType(record) ||
       (category && record.class !== category && record.workRole !== category) ||
@@ -3897,8 +4109,15 @@ function renderVehicleGuide({minimumRows = 0} = {}) {
   const show = scope === 'all' || (scope === 'known' && hasLocation) ||
    (scope === 'mapped' && spawns.length) ||
    (scope === 'zone' && (spawns.length || areas.some(area => vehicleAreaMatches(area,zone))));
-  if (show) vehicleMatches.push({record,spawns});
+  if (show) matches.push({record,spawns});
  }
+ return {matches,query,activeFilters:[category,standout,maker,realMaker,capacity,tracker,scope !== 'all'].filter(Boolean).length};
+}
+
+function renderVehicleGuide({minimumRows = 0} = {}) {
+ if (!vehicleCatalog) return;
+ const {matches,query,activeFilters} = collectVehicleMatches();
+ vehicleMatches = matches;
  const order = vehicleSort.value;
  vehicleDockSort.value = order;
  const fieldOrder = vehicleFieldOrders[order];
@@ -3908,7 +4127,6 @@ function renderVehicleGuide({minimumRows = 0} = {}) {
   ? 'La venta se ordena por el mínimo del rango. Los datos sin confirmar quedan al final.'
   : vehicleMatches.some(({record}) => fieldOrder.get(record) != null)
    ? 'Los datos sin confirmar quedan al final.' : 'No hay datos confirmados para este criterio.';
- const activeFilters = [category,standout,maker,realMaker,capacity,tracker,scope !== 'all'].filter(Boolean).length;
  $('vehicleFilterToggle').textContent = activeFilters ? 'Filtros (' + activeFilters + ')' : 'Filtros';
  $('vehicleReset').hidden = !query.length && !activeFilters;
  vehicleMatches.sort(({record:a},{record:b}) => {
@@ -3923,6 +4141,8 @@ function renderVehicleGuide({minimumRows = 0} = {}) {
   return score || tie();
  });
  const count = vehicleMatches.length;
+ $('vehicleResultsMapLink').hidden = !count;
+ $('vehicleResultsMapLink').href = vehicleResultMapHash();
  const status = vehicleNumber.format(count) + (count === 1 ? ' vehículo' : ' vehículos');
  $('vehicleStatus').textContent = count ? status : 'No hay vehículos que coincidan con estos filtros.';
  const ledger = $('vehicleLedgerHead');
@@ -4395,6 +4615,341 @@ $('vehicleCompareDifferences').onchange = () => {
 
 vehicleCompareDialog.addEventListener('close', () => vehicleCompareOpen.focus({preventScroll:true}));
 
+const vehicleExperience = $('vehicleExperienceDialog');
+const vehicleExperiences = ['vehicleFavoritesPanel','vehicleCollectionsPanel','vehicleLocationPanel'];
+const vehicleLocationKinds = {
+ fixed:'Punto fijo', frequent:'Zona frecuente', reported:'Punto reportado', approximate:'Zona orientativa'
+};
+let vehicleResultRoute = null;
+let vehicleResultMarkers = [];
+
+function vehicleSearchRoute() {
+ const route = new URLSearchParams(vehicleRouteHash().slice(1));
+ for (const key of ['comparar','diferencias','ver']) route.delete(key);
+ return route.toString();
+}
+
+function vehicleResultMapHash() {
+ return '#mapa&' + new URLSearchParams({'mapa-vehiculos':vehicleRouteHash().slice(1)});
+}
+
+$('vehicleResultsMapLink').onclick = event => {
+ if (!plainLinkClick(event)) return;
+ event.preventDefault();
+ openRoute(vehicleResultMapHash());
+};
+
+function setVehicleResultRoute(query) {
+ vehicleResultRoute = query ? new URLSearchParams(query) : null;
+ if (vehicleResultRoute && !vehicleResultRoute.has('vehiculos')) vehicleResultRoute = null;
+ vehicleResultMarkers = [];
+ $('vehicleResultMarkers').replaceChildren();
+ $('vehicleResultMarkers').hidden = !vehicleResultRoute;
+ $('vehicleResultMapPanel').hidden = !vehicleResultRoute;
+ $('mapColumn').toggleAttribute('data-vehicle-results', Boolean(vehicleResultRoute));
+}
+
+function vehicleResultLocations(matches, zone) {
+ const locations = new Map();
+ const represented = new Set();
+ const add = (kind, key, label, site, record, place = null) => {
+  const point = site && projectLandmark(site);
+  if (!point) return;
+  const id = kind + ':' + key;
+  if (!locations.has(id)) locations.set(id,{kind,label,point,records:new Map()});
+  locations.get(id).records.set(record.slug,{record,place});
+  represented.add(record.slug);
+ };
+ for (const {record,spawns} of matches) {
+  const review = record.review?.location;
+  for (const place of spawns) {
+   const kind = review?.kind === 'fixed' && review.point === place.id ? 'fixed' : 'reported';
+   const position = projectLandmark(place);
+   if (position) {
+    add(kind,position.u + ':' + position.v,place.area || place.name,place,record,place);
+   }
+  }
+  const addArea = (kind, area) => {
+   if (!area || (zone && !vehicleAreaMatches(area,zone))) return;
+   const key = vehicleKey(area);
+   const site = vehicleAreas.get(key);
+   if (site) add(kind,key,site.name,site,record);
+  };
+  const frequent = record.frequentAreas || [];
+  for (const area of frequent) addArea('frequent',area);
+  for (const area of record.reportedAreas || []) {
+   if (!frequent.some(candidate => vehicleKey(candidate) === vehicleKey(area))) addArea('approximate',area);
+  }
+  if (review?.area && !spawns.some(place => place.id === review.point) &&
+      !frequent.some(area => vehicleKey(area) === vehicleKey(review.area))) {
+   addArea('approximate',review.area);
+  }
+ }
+ return {locations:[...locations.values()],represented:represented.size};
+}
+
+async function loadVehicleResultMap(route) {
+ const status = $('vehicleResultMapStatus');
+ const retry = $('vehicleResultMapRetry');
+ status.textContent = 'Cargando resultados…';
+ retry.hidden = true;
+ $('vehicleResultLegend').hidden = true;
+ $('vehicleResultMapBack').href = '#' + route;
+ vehicleCatalogueHash = '#' + route;
+ await loadVehicleGuide();
+ if (vehicleResultRoute !== route) return;
+ if (!vehicleCatalog) {
+  status.textContent = 'No se pudo cargar el catálogo.';
+  retry.hidden = false;
+  return;
+ }
+ const guide = guides.has(route.get('guia')) ? route.get('guia') : activeGuide;
+ const previousGuide = activeGuide;
+ activeGuide = guide;
+ restoreVehicleRoute(route,0,false);
+ const {matches} = collectVehicleMatches();
+ const zone = $('vehicleScope').value === 'zone' ? zones.get(guide) : null;
+ activeGuide = previousGuide;
+ const {locations,represented} = vehicleResultLocations(matches,zone);
+ const missing = matches.length - represented;
+ status.textContent = represented + ' de ' + matches.length +
+  (matches.length === 1 ? ' vehículo en el mapa' : ' vehículos en el mapa') +
+  (missing ? ' · ' + missing + ' sin posición cartografiable' : '');
+ vehicleResultMarkers = locations.map(location => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.dataset.locationKind = location.kind;
+  button.textContent = location.records.size > 1 ? location.records.size : '';
+  button.setAttribute('aria-label',vehicleLocationKinds[location.kind] + ' · ' + location.label + ' · ' +
+   [...location.records.values()].map(({record}) => record.name).join(', '));
+  button.setAttribute('aria-haspopup','dialog');
+  const marker = {...location,button};
+  button.onclick = () => openVehicleMapLocation(marker);
+  return marker;
+ });
+ $('vehicleResultMarkers').replaceChildren(...vehicleResultMarkers.map(marker => marker.button));
+ for (const button of $('vehicleResultMapPanel').querySelectorAll('[data-location-kind]')) {
+  button.disabled = !locations.some(location => location.kind === button.dataset.locationKind);
+  button.setAttribute('aria-pressed',String(!button.disabled));
+ }
+ $('vehicleResultLegend').hidden = !locations.length;
+ if (!fitVehicleResultMap()) apply();
+}
+
+$('vehicleResultMapRetry').onclick = () => loadVehicleResultMap(vehicleResultRoute);
+$('vehicleResultMapBack').onclick = event => {
+ if (!plainLinkClick(event)) return;
+ event.preventDefault();
+ openRoute(event.currentTarget.hash);
+};
+
+function enabledVehicleMarker(marker) {
+ return $('vehicleResultMapPanel').querySelector('[data-location-kind="' + marker.kind + '"]')
+  .getAttribute('aria-pressed') === 'true';
+}
+
+$('vehicleResultMapPanel').addEventListener('click', event => {
+ const button = event.target.closest('button[data-location-kind]');
+ if (!button) return;
+ button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed') !== 'true'));
+ positionVehicleResultMarkers(bounds());
+});
+
+function fitVehicleResultMap() {
+ const viewport = bounds();
+ const points = vehicleResultMarkers.filter(enabledVehicleMarker).map(marker => marker.point);
+ if (!points.length || !viewport.side) return false;
+ const canvas = guideCanvas(viewport,32);
+ const xs = points.map(point => point.u), ys = points.map(point => point.v);
+ const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+ const unit = Math.min((canvas.right - canvas.left) / Math.max(50,x1 - x0),
+  (canvas.bottom - canvas.top) / Math.max(50,y1 - y0));
+ scale = Math.max(minScale,Math.min(maxScale,unit * 1024 / viewport.side));
+ const size = bounds().unit;
+ tx = (canvas.left + canvas.right - (x0 + x1) * size) / 2;
+ ty = (canvas.top + canvas.bottom - (y0 + y1) * size) / 2;
+ apply();
+ return true;
+}
+
+function positionVehicleResultMarkers({w,h,unit}) {
+ if (!vehicleResultMarkers.length) return;
+ const enabled = new Set([...$('vehicleResultMapPanel').querySelectorAll('[aria-pressed="true"]')]
+  .map(button => button.dataset.locationKind));
+ for (const marker of vehicleResultMarkers) {
+  const x = tx + marker.point.u * unit, y = ty + marker.point.v * unit;
+  marker.button.hidden = !enabled.has(marker.kind) || x < 0 || x > w || y < 0 || y > h;
+  if (!marker.button.hidden) {
+   marker.button.style.left = x + 'px';
+   marker.button.style.top = y + 'px';
+  }
+ }
+}
+
+function openVehicleExperience(panel,title) {
+ for (const id of vehicleExperiences) $(id).hidden = id !== panel;
+ $('vehicleExperienceTitle').textContent = title;
+ $('vehicleExperienceStatus').textContent = '';
+ if (!vehicleExperience.open) vehicleExperience.showModal();
+}
+
+function openVehicleMapLocation(marker) {
+ const {unit} = bounds();
+ const nearby = [marker,...vehicleResultMarkers.filter(other => other !== marker && !other.button.hidden &&
+  Math.hypot(marker.point.u - other.point.u,marker.point.v - other.point.v) * unit < 40)];
+ $('vehicleLocationDescription').textContent = nearby.length > 1 ? 'Ubicaciones cercanas en esta vista del mapa.' :
+  vehicleLocationKinds[marker.kind] + ' · ' + marker.label;
+ $('vehicleLocationList').innerHTML = nearby.map(location => [...location.records.values()].map(({record,place}) =>
+  '<li><div><strong>' + safe(record.name) + '</strong><small>' +
+  safe(vehicleLocationKinds[location.kind] + ' · ' + location.label) + '</small></div><div class="vehicle-data-actions">' +
+  vehicleFichaLink(record) + (place ? roundSaveButton(place) : '') + '</div></li>').join('')).join('');
+ openVehicleExperience('vehicleLocationPanel', marker.label);
+}
+
+function readVehicleLocal(key) {
+ try {
+  const stored = JSON.parse(localStorage.getItem(key) || '[]');
+  return Array.isArray(stored) ? stored : [];
+ } catch {return [];}
+}
+
+function writeVehicleLocal(key,items) {
+ try {localStorage.setItem(key,JSON.stringify(items)); return true;}
+ catch {return false;}
+}
+
+const vehicleSearchKey = 'neon-mile-vehicle-searches';
+let vehicleSearches = readVehicleLocal(vehicleSearchKey).filter(item =>
+ item && typeof item.name === 'string' && typeof item.query === 'string' &&
+ new URLSearchParams(item.query).has('vehiculos'));
+
+function renderVehicleFavorites() {
+ $('vehicleFavoriteList').innerHTML = vehicleSearches.map(({name,query},index) =>
+  '<li><a href="#' + safe(query) + '">' + safe(name) + '</a><button type="button" data-delete-search="' +
+  index + '" aria-label="Borrar ' + safe(name) + '">Borrar</button></li>').join('') ||
+  '<li>Todavía no has guardado ninguna búsqueda.</li>';
+}
+
+$('vehicleFavoritesButton').onclick = () => {
+ $('vehicleFavoriteForm').reset();
+ renderVehicleFavorites();
+ openVehicleExperience('vehicleFavoritesPanel','Búsquedas favoritas');
+};
+$('vehicleFavoriteForm').onsubmit = event => {
+ event.preventDefault();
+ const name = $('vehicleFavoriteName').value.trim();
+ if (!name) return;
+ if (vehicleSearches.some(item => normalizeSearch(item.name) === normalizeSearch(name))) {
+  $('vehicleExperienceStatus').textContent = 'Ya existe una búsqueda con ese nombre.';
+  return;
+ }
+ vehicleSearches.push({name,query:vehicleSearchRoute()});
+ const saved = writeVehicleLocal(vehicleSearchKey,vehicleSearches);
+ event.currentTarget.reset();
+ renderVehicleFavorites();
+ $('vehicleExperienceStatus').textContent = saved ? 'Búsqueda guardada.' : 'Búsqueda guardada para esta sesión.';
+};
+$('vehicleFavoriteList').onclick = event => {
+ const button = event.target.closest('[data-delete-search]');
+ if (!button) return;
+ vehicleSearches.splice(Number(button.dataset.deleteSearch),1);
+ const saved = writeVehicleLocal(vehicleSearchKey,vehicleSearches);
+ renderVehicleFavorites();
+ ($('vehicleFavoriteList').querySelector('a') || $('vehicleFavoriteName')).focus();
+ $('vehicleExperienceStatus').textContent = saved ? 'Búsqueda borrada.' : 'Búsqueda borrada para esta sesión.';
+};
+
+const vehicleFoundKey = 'neon-mile-vehicle-found';
+const vehiclesFound = new Set(readVehicleLocal(vehicleFoundKey).filter(slug => typeof slug === 'string'));
+let vehicleCollectionRecords = [];
+const vehicleCollectionSelect = $('vehicleCollectionSeries');
+
+function vehicleFichaLink(record) {
+ const route = new URLSearchParams({vehiculos:'',q:record.name,ficha:record.slug});
+ return '<a href="#' + safe(route.toString()) + '">Ver ficha</a>';
+}
+
+function openVehicleFromRoute(slug) {
+ if (!slug) return false;
+ const index = vehicleMatches.findIndex(({record}) => record.slug === slug);
+ if (index < 0) return false;
+ expandedVehicleDetails.add(slug);
+ renderVehicleGuide({minimumRows:index + 1});
+ const heading = $('vehicle-detail-' + slug).closest('article').querySelector('h3');
+ heading.focus({preventScroll:true});
+ heading.scrollIntoView({block:'center'});
+ return true;
+}
+
+function roundSaveButton(place) {
+ const saved = savedPlaces.has(place.id);
+ return '<button type="button" data-experience-round="' + safe(place.id) +
+  '" aria-pressed="' + saved + '">' + (saved ? 'En mi vuelta' : 'Añadir a mi vuelta') + '</button>';
+}
+
+function showCollectionProgress() {
+ const found = vehicleCollectionRecords.filter(record => vehiclesFound.has(record.slug)).length;
+ $('vehicleCollectionProgress').textContent = found + ' de ' + vehicleCollectionRecords.length + ' encontrados';
+}
+
+function renderVehicleCollection() {
+ vehicleCollectionRecords = vehicleCatalog.filter(record => record.standoutSet === vehicleCollectionSelect.value)
+  .sort((a,b) => zoneSort.compare(a.name,b.name));
+ showCollectionProgress();
+ $('vehicleCollectionList').innerHTML = vehicleCollectionRecords.map(record => {
+  const fixed = record.review?.location?.kind === 'fixed' && record.spawns.find(place => place.id === record.review.location.point);
+  const place = fixed || record.spawns[0];
+  const note = fixed ? 'Punto fijo' : place ? 'Punto reportado' : 'Sin punto cartografiado';
+  return '<li><div><strong>' + safe(record.name) + '</strong><small>' +
+   safe(note + (place?.area ? ' · ' + place.area : '')) + '</small></div><div class="vehicle-data-actions">' +
+   '<label><input type="checkbox" value="' + safe(record.slug) + '"' +
+   (vehiclesFound.has(record.slug) ? ' checked' : '') + '> Encontrado</label>' +
+   vehicleFichaLink(record) + (place ? roundSaveButton(place) : '') + '</div></li>';
+ }).join('');
+}
+vehicleCollectionSelect.onchange = renderVehicleCollection;
+$('vehicleCollectionList').onchange = event => {
+ const box = event.target.closest('input[type="checkbox"]');
+ if (!box || !vehicleCatalogBySlug.has(box.value)) return;
+ if (box.checked) vehiclesFound.add(box.value);
+ else vehiclesFound.delete(box.value);
+ const saved = writeVehicleLocal(vehicleFoundKey,[...vehiclesFound]);
+ $('vehicleExperienceStatus').textContent = saved ? '' : 'El progreso se conserva durante esta sesión.';
+ showCollectionProgress();
+};
+$('vehicleCollectionsButton').onclick = async () => {
+ const hash = location.hash;
+ await loadVehicleGuide();
+ if (!vehicleCatalog || location.hash !== hash) return;
+ const previous = vehicleCollectionSelect.value;
+ const series = [...new Set(vehicleCatalog.map(record => record.standoutSet).filter(Boolean))].sort(zoneSort.compare);
+ vehicleCollectionSelect.replaceChildren(...series.map(name => new Option(name,name)));
+ const selected = vehicleStandout.value.startsWith('serie:') ? vehicleStandout.value.slice(6) : previous;
+ if (series.includes(selected)) vehicleCollectionSelect.value = selected;
+ renderVehicleCollection();
+ openVehicleExperience('vehicleCollectionsPanel','Colecciones de destacados');
+};
+
+vehicleExperience.onclick = event => {
+ const save = event.target.closest('button[data-experience-round]');
+ if (save && byId.has(save.dataset.experienceRound)) {
+  const id = save.dataset.experienceRound;
+  const {added,persisted} = toggleSavedPlace(id);
+  for (const button of vehicleExperience.querySelectorAll('button[data-experience-round]')) {
+   if (button.dataset.experienceRound !== id) continue;
+   button.setAttribute('aria-pressed',String(added));
+   button.textContent = added ? 'En mi vuelta' : 'Añadir a mi vuelta';
+  }
+  $('vehicleExperienceStatus').textContent = (added ? 'Parada añadida a tu vuelta.' : 'Parada quitada de tu vuelta.') +
+   (persisted ? '' : ' El cambio se conserva durante esta sesión.');
+ }
+ const link = event.target.closest('a[href^="#"]');
+ if (!link || !plainLinkClick(event)) return;
+ event.preventDefault();
+ vehicleExperience.close();
+ openRoute(link.hash);
+};
+
 
 function renderGuideDirectory() {
  const query = normalizeSearch($('guideSearch').value.trim());
@@ -4546,7 +5101,7 @@ function render() {
  $('statCount').textContent = formatNumber.format(visited) + (visited === 1 ? ' visitado de ' : ' visitados de ') + formatNumber.format(scoped.length);
  const mapped = shown.filter(projectLandmark).length;
  const mapCount = formatNumber.format(mapped) + (mapped === 1 ? ' punto en el mapa' : ' puntos en el mapa');
- $('visibleCount').hidden = vehicleAreaOnly();
+ $('visibleCount').hidden = Boolean(vehicleResultRoute) || vehicleAreaOnly();
  if ($('visibleCount').textContent !== mapCount) $('visibleCount').textContent = mapCount;
  $('shareProgress').disabled = done.size === 0;
  renderDetail();
@@ -5048,7 +5603,7 @@ const overviewZones = [
 }).filter(Boolean);
 
 function showsOverviewZones() {
- return !activeVehicleArea && !activeZone && !guideCategory && !roundMap && !categoriesHidden && !categories.size &&
+ return !vehicleResultRoute && !activeVehicleArea && !activeZone && !guideCategory && !roundMap && !categoriesHidden && !categories.size &&
   !term && !hide && mapDrawer.hidden && scale <= homeScale * 1.07;
 }
 
@@ -5135,6 +5690,7 @@ function apply(refresh = true) {
  updateTiles();
  if (refresh) refreshMarkers();
  renderVehicleArea(viewport);
+ positionVehicleResultMarkers(viewport);
  if (explorerMode === 'places' && !categoriesHidden && !categories.size && !term && !activeZone) {
   clearTimeout(placeListUpdate);
   placeListUpdate = setTimeout(() => {
@@ -5163,6 +5719,7 @@ function mapFocus({w, h}) {
 function resizeMap() {
  const {w, h, side} = bounds();
  if (!side || (w === lastViewport?.w && h === lastViewport?.h)) return;
+ if (vehicleResultRoute && fitVehicleResultMap()) return;
  if ((guideCategory || roundMap) && !focusedLandmark && fitScopedPoints()) return;
  if (showsOverviewZones()) {
   positionOverview({w,h,side});
@@ -5210,6 +5767,7 @@ function fitScopedPoints() {
 
 function resetOverview() {
  cancelTrackpadZoom();
+ if (vehicleResultRoute && fitVehicleResultMap()) return;
  if (activeVehicleArea && focusVehicleArea()) return;
  if ((guideCategory || roundMap) && !focusedLandmark) {
   setDrawer(null);
@@ -5388,7 +5946,7 @@ function showNearbyPlaces(places) {
 
 function refreshMarkers() {
  markerLayer.replaceChildren();
- if (vehicleAreaOnly()) return;
+ if (vehicleResultRoute || vehicleAreaOnly()) return;
  const {w, h, unit} = bounds();
  if (!unit) return;
  if (showsOverviewZones()) {renderOverviewZones({w,h,unit});return;}
