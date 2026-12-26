@@ -11,7 +11,8 @@ function createGuideRaster(canvas, sources, signal) {
     for (const tile of activeTiles) {
       const image = images.get(tile.src);
       if (image?.complete && image.naturalWidth) {
-        context.drawImage(image,tile.left,tile.top,tile.width,tile.height);
+        context.drawImage(image,0,0,image.naturalWidth * tile.fraction,image.naturalHeight,
+          tile.left,tile.top,tile.width,tile.height);
       }
     }
   }
@@ -26,15 +27,18 @@ function createGuideRaster(canvas, sources, signal) {
       const limit = 2**(level+2) - 1;
       const x0 = Math.max(0,Math.floor(bounds.left/size));
       const y0 = Math.max(0,Math.floor(bounds.top/size));
-      const x1 = Math.min(limit,Math.ceil((bounds.left+bounds.width)/size)-1);
       const y1 = Math.min(limit,Math.ceil((bounds.top+bounds.height)/size)-1);
-      for (const {index,prefix} of sources) {
-        if (!index[level]) continue;
+      for (const {index,prefix,right = 1024} of sources) {
+        const available = index[level];
+        if (!available) continue;
+        const containsTile = typeof available === 'function' ? available : (x,y) => available.has(x+','+y);
+        const x1 = Math.min(limit,Math.ceil(Math.min(right,bounds.left+bounds.width)/size)-1);
         const tiles = [];
         for (let y=y0; y<=y1; y++) {
           for (let x=x0; x<=x1; x++) {
-            if (index[level].has(x+','+y)) tiles.push({
-              src:'assets/'+prefix+'/'+level+'/'+y+'_'+x+'.jpg',x:x*size,y:y*size,size
+            if (containsTile(x,y)) tiles.push({
+              src:'assets/'+prefix+'/'+level+'/'+y+'_'+x+'.jpg',x:x*size,y:y*size,size,
+              width:Math.min(size,right-x*size)
             });
           }
         }
@@ -64,8 +68,8 @@ function createGuideRaster(canvas, sources, signal) {
       }
       const left = Math.round((tile.x-bounds.left)*px);
       const top = Math.round((tile.y-bounds.top)*py);
-      return {src:tile.src,left,top,
-        width:Math.round((tile.x+tile.size-bounds.left)*px)-left,
+      return {src:tile.src,left,top,fraction:tile.width/tile.size,
+        width:Math.round((tile.x+tile.width-bounds.left)*px)-left,
         height:Math.round((tile.y+tile.size-bounds.top)*py)-top};
     });
     schedulePaint();

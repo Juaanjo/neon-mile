@@ -14,8 +14,8 @@ assert.equal(manifest.display,'standalone');
 
 const html = await read('index.html','utf8');
 assert.match(html,/<link rel="manifest" href="neon-mile.webmanifest">/);
-assert.match(html,/<link rel="apple-touch-icon" href="assets\/app-icon-180.png">/);
-for (const icon of [...manifest.icons,{src:'assets/app-icon-180.png',sizes:'180x180'}]) {
+assert.match(html,/<link rel="apple-touch-icon" href="assets\/app-icon-vi-180.png">/);
+for (const icon of [...manifest.icons,{src:'assets/app-icon-vi-180.png',sizes:'180x180'}]) {
  const data = await read(icon.src);
  assert.equal(data.subarray(1,4).toString(),'PNG');
  assert.equal(data.readUInt32BE(16) + 'x' + data.readUInt32BE(20),icon.sizes);
@@ -87,7 +87,12 @@ for (const [,url] of html.matchAll(/<script src="([^"]+)"/g)) {
  assert((await serve(url)).ok,'Offline: ' + url);
 }
 assert((await serve('assets/day/0/1_1.jpg')).ok);
+for (const {src} of manifest.icons) assert((await serve(src)).ok);
+assert((await serve('assets/neon-mile-mark.png')).ok);
+assert((await serve('assets/neon-mile-wordmark.png')).ok);
 assert((await serve('assets/tiles/0/1_1.jpg')).ok);
+assert((await serve('assets/tiles/0/1_2.jpg')).ok);
+assert.equal(serve('assets/tiles/0/1_3.jpg'),undefined);
 assert.equal(serve('assets/tiles/4/0_0.jpg'),undefined);
 assert.equal(serve('https://external.test/api'),undefined);
 assert.equal(serve('./','navigate','POST'),undefined);
