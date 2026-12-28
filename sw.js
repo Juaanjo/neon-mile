@@ -2,7 +2,7 @@
 
 const base = new URL(self.registration.scope);
 const cachePrefix = 'neon-mile-app:' + base.pathname + ':';
-const cacheName = cachePrefix + 'cce5a8cc2e0d5dc3';
+const cacheName = cachePrefix + '348132bac405da83';
 const files = [
  "index.html",
  "neon-mile.webmanifest",
@@ -20,7 +20,7 @@ const files = [
  "assets/app-icon-vi-maskable-512.png",
  "assets/neon-mile-mark.png",
  "assets/neon-mile-wordmark.png",
- "assets/vehicle-guide-data.json?v=01363",
+ "assets/vehicle-guide-data.json?v=01367",
  "assets/day/0/0_0.jpg",
  "assets/day/0/0_1.jpg",
  "assets/day/0/0_2.jpg",
